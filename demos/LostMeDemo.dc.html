@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;background:#20160f;-webkit-font-smoothing:antialiased;}
+  @keyframes lm-breath{0%,100%{transform:scale(1);}50%{transform:scale(1.03);}}
+  @keyframes lm-ring{0%{transform:scale(.9);opacity:.6;}100%{transform:scale(1.5);opacity:0;}}
+  @keyframes lm-in{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  @keyframes lm-float{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+  .lm-mono{font-family:'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;}
+</style>
+</helmet>
+<div style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;width:100%;display:flex;flex-direction:column;align-items:center;padding:20px 12px 28px;background:#20160f;color:#2a2019;">
+
+  <div style="width:min(1080px,100%);border:1px solid rgba(0,0,0,.4);border-radius:18px;overflow:hidden;box-shadow:0 40px 120px -34px rgba(209,80,42,.35);background:linear-gradient(170deg,#f2e6d2 0%,#efe2cd 45%,#e8d9bf 100%);">
+
+    <!-- ============ LANDING ============ -->
+    <sc-if value="{{ isLanding }}" hint-placeholder-val="{{ true }}">
+      <div style="padding:44px 44px 54px;text-align:center;">
+        <div style="display:inline-block;border:1px solid #d98a5a;border-radius:999px;padding:8px 20px;color:#c0502a;font-size:12.5px;font-weight:700;letter-spacing:.14em;font-family:'JetBrains Mono',monospace;margin-bottom:28px;">✦ TAVUS PAL · MAGIC CANVAS · LOVABLE</div>
+        <div style="font-family:'Newsreader',serif;font-size:clamp(64px,10vw,120px);line-height:.9;font-weight:600;letter-spacing:-.03em;">Lost <span style="color:#c0502a;">Me.</span></div>
+        <p style="font-family:'Newsreader',serif;font-size:clamp(20px,2.6vw,30px);line-height:1.4;color:#5a4c3f;max-width:640px;margin:26px auto 0;">A tutor that scraps the explanation and redraws it from a new angle — then flips roles and grades how well <em>you</em> teach it back.</p>
+
+        <div style="background:#f7efe0;border:1px solid #e6d6bd;border-radius:20px;padding:30px 32px;margin:40px auto 0;max-width:900px;text-align:left;box-shadow:0 20px 50px -30px rgba(120,80,40,.5);">
+          <div class="lm-mono" style="font-size:12px;color:#a08a6e;margin-bottom:14px;">What do you want explained?</div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <div style="flex:1;min-width:280px;border:1.5px solid #e2915f;border-radius:12px;background:#fffdf8;padding:16px 18px;font-size:17px;color:#2a2019;">{{ topic }}<span style="display:inline-block;width:2px;height:19px;background:#c0502a;vertical-align:-3px;margin-left:1px;opacity:{{ caretOp }};"></span></div>
+            <div onClick="{{ start }}" style="border-radius:12px;background:linear-gradient(180deg,#e8814e,#d1502a);color:#fff;padding:16px 34px;font-size:17px;font-weight:600;cursor:pointer;display:flex;align-items:center;box-shadow:0 12px 26px -12px rgba(209,80,42,.7);">Start →</div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;">
+            <sc-for list="{{ chips }}" as="c" hint-placeholder-count="5">
+              <span onClick="{{ c.onClick }}" style="border:1px solid #e2d3ba;border-radius:999px;padding:10px 18px;font-size:14px;color:#4a3d30;cursor:pointer;background:#fbf6ec;">{{ c.label }}</span>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px;text-align:left;">
+          <div style="background:#f5edde;border:1px solid #e6d6bd;border-radius:16px;padding:24px;"><div class="lm-mono" style="font-size:13px;color:#c0502a;margin-bottom:14px;">01</div><div style="font-family:'Newsreader',serif;font-size:26px;margin-bottom:8px;">PAL explains</div><div style="font-size:15px;color:#6b5c4d;line-height:1.5;">A live talking tutor walks you through it on camera.</div></div>
+          <div style="background:#f5edde;border:1px solid #e6d6bd;border-radius:16px;padding:24px;"><div class="lm-mono" style="font-size:13px;color:#c0502a;margin-bottom:14px;">02</div><div style="font-family:'Newsreader',serif;font-size:26px;margin-bottom:8px;">You hit "Lost Me"</div><div style="font-size:15px;color:#6b5c4d;line-height:1.5;">Magic Canvas redraws — new metaphor, new diagram, new angle.</div></div>
+          <div style="background:#f5edde;border:1px solid #e6d6bd;border-radius:16px;padding:24px;"><div class="lm-mono" style="font-size:13px;color:#c0502a;margin-bottom:14px;">03</div><div style="font-family:'Newsreader',serif;font-size:26px;margin-bottom:8px;">You teach it back</div><div style="font-size:15px;color:#6b5c4d;line-height:1.5;">PAL becomes the student. You get a real scorecard.</div></div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ============ SESSION ============ -->
+    <sc-if value="{{ isSession }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:20px 26px 30px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+          <div style="display:flex;align-items:center;gap:14px;"><span class="lm-mono" style="font-size:13px;color:#c0502a;">Lost Me</span><span style="color:#c9b89c;">/</span><span style="font-family:'Newsreader',serif;font-size:22px;">{{ topic }}</span></div>
+          <div style="display:flex;align-items:center;gap:16px;"><span style="font-size:14px;color:#8a785f;">Open in new tab</span><span onClick="{{ replay }}" style="border:1px solid #d8c8ac;border-radius:9px;padding:8px 18px;font-size:14px;background:#fbf6ec;cursor:pointer;">End</span></div>
+        </div>
+
+        <!-- video panel -->
+        <div style="position:relative;width:100%;aspect-ratio:16/9;max-height:520px;border-radius:16px;overflow:hidden;background:linear-gradient(150deg,#8a6a4a,#5a4030 60%,#3a2a1e);border:1px solid rgba(0,0,0,.3);">
+          <div style="position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 40%,rgba(240,210,170,.35),transparent 70%);"></div>
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;">
+            <div style="position:relative;width:130px;height:130px;">
+              <span style="position:absolute;inset:0;border-radius:50%;border:2px solid rgba(240,210,170,.5);animation:lm-ring 1.8s ease-out infinite;opacity:{{ ringOp }};"></span>
+              <div style="width:130px;height:130px;border-radius:50%;background:linear-gradient(160deg,#f0d2aa,#d1a06a);display:flex;align-items:center;justify-content:center;font-family:'Newsreader',serif;font-size:52px;color:#5a3a22;animation:lm-breath 4s ease-in-out infinite;box-shadow:0 12px 40px -10px rgba(0,0,0,.5);">PAL</div>
+            </div>
+            <div style="color:rgba(255,255,255,.8);font-size:13px;" class="lm-mono">Tavus PAL · live tutor</div>
+          </div>
+          <!-- LIVE -->
+          <div style="position:absolute;top:16px;left:16px;display:flex;align-items:center;gap:7px;background:rgba(0,0,0,.4);backdrop-filter:blur(8px);border-radius:999px;padding:6px 13px;color:#fff;font-size:12px;font-weight:700;"><span style="width:8px;height:8px;border-radius:50%;background:#e0503a;display:inline-block;"></span>LIVE</div>
+          <!-- waveform + caption -->
+          <div style="position:absolute;left:0;right:0;bottom:0;padding:20px 24px 22px;background:linear-gradient(0deg,rgba(20,12,6,.85),transparent);">
+            <div style="display:flex;align-items:center;gap:3px;height:26px;margin-bottom:12px;justify-content:center;">
+              <sc-for list="{{ bars }}" as="b" hint-placeholder-count="20">
+                <span style="width:3px;background:#f0c088;border-radius:2px;height:{{ b }}px;transition:height .1s;"></span>
+              </sc-for>
+            </div>
+            <div style="text-align:center;font-size:18px;color:#fff;line-height:1.45;max-width:760px;margin:0 auto;text-shadow:0 1px 8px rgba(0,0,0,.6);min-height:26px;">{{ caption }}</div>
+          </div>
+          <!-- PiP -->
+          <div style="position:absolute;bottom:16px;right:16px;width:150px;aspect-ratio:4/3;border-radius:12px;overflow:hidden;border:2px solid rgba(255,255,255,.3);background:linear-gradient(160deg,#6b5a48,#3a2e22);">
+            <div style="position:absolute;top:8px;left:8px;background:#1f9d5c;color:#fff;font-size:10px;font-weight:700;border-radius:6px;padding:2px 8px;display:flex;align-items:center;gap:4px;">focused</div>
+            <div style="position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;border-radius:6px;padding:2px 9px;">You</div>
+          </div>
+        </div>
+
+        <!-- action buttons -->
+        <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:14px;margin-top:16px;">
+          <div onClick="{{ lostMe }}" style="border:1px solid #eabfae;background:#fbe9e2;border-radius:12px;padding:15px;text-align:center;color:#c0392b;font-weight:600;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;">↻ Lost Me · {{ anglesLeft }} angles left</div>
+          <div onClick="{{ help }}" style="background:linear-gradient(180deg,#e8814e,#d1502a);border-radius:12px;padding:15px;text-align:center;color:#fff;font-weight:600;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;">Help me think it through</div>
+        </div>
+
+        <!-- magic canvas -->
+        <div style="margin-top:24px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;"><span class="lm-mono" style="font-size:13px;color:#8a785f;">Magic Canvas</span><span style="border:1px solid #e2915f;color:#c0502a;border-radius:999px;padding:4px 14px;font-size:13px;" class="lm-mono">Angle {{ angleNum }} / 5</span></div>
+          <div style="display:flex;gap:8px;background:#f5edde;border:1px solid #e6d6bd;border-radius:12px;padding:6px;margin-bottom:18px;">
+            <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+              <div onClick="{{ t.onClick }}" style="flex:1;text-align:center;border-radius:9px;padding:12px;font-size:15px;font-weight:600;background:{{ t.bg }};color:{{ t.color }};cursor:pointer;" class="lm-mono">{{ t.label }}</div>
+            </sc-for>
+          </div>
+
+          <div style="background:#f7efe0;border:1px solid #e6d6bd;border-radius:18px;padding:26px 28px;animation:lm-in .4s both;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:14px;"><span class="lm-mono" style="font-size:12.5px;color:#c0502a;">Core mission</span><span class="lm-mono" style="font-size:12.5px;color:#a08a6e;">{{ canvasTag }}</span></div>
+            <div style="font-family:'Newsreader',serif;font-size:clamp(22px,2.8vw,32px);line-height:1.25;margin-bottom:22px;">{{ mission }}</div>
+
+            <div style="position:relative;border:1px solid #e2d3ba;border-radius:14px;background:#fbf6ec;height:440px;">
+              <div class="lm-mono" style="position:absolute;top:-9px;left:18px;background:#fbf6ec;padding:0 8px;font-size:11px;color:#a08a6e;">Concept map</div>
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;"><path d="M50,50 L50,18" stroke="#c9b89c" stroke-width=".3" fill="none"></path><path d="M50,50 L83,50" stroke="#c9b89c" stroke-width=".3" fill="none"></path><path d="M50,50 L50,82" stroke="#c9b89c" stroke-width=".3" fill="none"></path><path d="M50,50 L17,50" stroke="#c9b89c" stroke-width=".3" fill="none"></path></svg>
+              <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#221812;color:#fff;border-radius:11px;padding:14px 22px;text-align:center;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);z-index:2;"><div class="lm-mono" style="font-size:10px;color:#c9a982;margin-bottom:3px;">Core</div><div style="font-size:16px;font-weight:700;">{{ core }}</div></div>
+              <div style="position:absolute;top:3%;left:50%;transform:translateX(-50%);width:210px;"><div style="border:1px solid #dfd0b6;background:#fffdf8;border-radius:11px;padding:13px 15px;"><div class="lm-mono" style="font-size:11px;color:#a08a6e;margin-bottom:5px;">● {{ n0.n }}</div><div style="font-size:15px;font-weight:700;margin-bottom:3px;">{{ n0.t }}</div><div style="font-size:13px;color:#6b5c4d;line-height:1.4;">{{ n0.d }}</div></div></div>
+              <div style="position:absolute;top:50%;right:3%;transform:translateY(-50%);width:210px;"><div style="border:1px solid #dfd0b6;background:#fffdf8;border-radius:11px;padding:13px 15px;"><div class="lm-mono" style="font-size:11px;color:#a08a6e;margin-bottom:5px;">● {{ n1.n }}</div><div style="font-size:15px;font-weight:700;margin-bottom:3px;">{{ n1.t }}</div><div style="font-size:13px;color:#6b5c4d;line-height:1.4;">{{ n1.d }}</div></div></div>
+              <div style="position:absolute;bottom:3%;left:50%;transform:translateX(-50%);width:210px;"><div style="border:1px solid #dfd0b6;background:#fffdf8;border-radius:11px;padding:13px 15px;"><div class="lm-mono" style="font-size:11px;color:#a08a6e;margin-bottom:5px;">● {{ n2.n }}</div><div style="font-size:15px;font-weight:700;margin-bottom:3px;">{{ n2.t }}</div><div style="font-size:13px;color:#6b5c4d;line-height:1.4;">{{ n2.d }}</div></div></div>
+              <div style="position:absolute;top:50%;left:3%;transform:translateY(-50%);width:210px;"><div style="border:1px solid #dfd0b6;background:#fffdf8;border-radius:11px;padding:13px 15px;"><div class="lm-mono" style="font-size:11px;color:#a08a6e;margin-bottom:5px;">● {{ n3.n }}</div><div style="font-size:15px;font-weight:700;margin-bottom:3px;">{{ n3.t }}</div><div style="font-size:13px;color:#6b5c4d;line-height:1.4;">{{ n3.d }}</div></div></div>
+            </div>
+
+            <div style="background:#fbe9e2;border:1px solid #f0d5c5;border-radius:14px;padding:16px 18px;margin-top:18px;">
+              <div class="lm-mono" style="font-size:12px;color:#c0502a;margin-bottom:10px;">Ask PAL to draw</div>
+              <div style="display:flex;gap:12px;"><div style="flex:1;border:1px solid #ecd5c5;background:#fffdf8;border-radius:10px;padding:13px 15px;font-size:15px;color:#a08a6e;">e.g. "draw the TLS handshake as a flow"</div><div style="border-radius:10px;background:linear-gradient(180deg,#eea174,#e07a4f);color:#fff;padding:13px 24px;font-weight:600;display:flex;align-items:center;gap:8px;">Draw</div></div>
+            </div>
+            <div style="font-size:14px;color:#8a785f;margin-top:16px;">Tap any node to have PAL zoom in. Hit <span style="color:#c0392b;font-weight:600;">Lost Me</span> to scrap this angle entirely.</div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+
+  <!-- controls -->
+  <div style="display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap;justify-content:center;">
+    <button onClick="{{ replay }}" style="display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;border-radius:999px;padding:10px 18px;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;">Restart</button>
+    <button onClick="{{ toggleMute }}" style="border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;border-radius:999px;padding:10px 18px;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;">{{ soundLabel }}</button>
+    <span style="font-size:12.5px;color:#9a8a72;">{{ hint }}</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  get angles(){
+    return [
+      { tag:'MINDMAP', mission:'HTTPS creates a private, bulletproof tunnel for your sensitive data using three distinct pillars of security.', core:'HTTPS Core Goals',
+        nodes:[{n:'01',t:'Data Encryption',d:'Hides information from eavesdroppers'},{n:'02',t:'Server Authentication',d:'Proves the website is authentic'},{n:'03',t:'Data Integrity',d:'Prevents tampering during transit'},{n:'04',t:'Certificate Authority',d:'The trusted third-party issuer'}],
+        lines:['Okay — think of HTTPS as a private, bulletproof tunnel for your data.','It stands on three pillars.','First: data encryption. It hides your information from eavesdroppers.','Second: server authentication. It proves the website really is who it claims to be.','Third: data integrity. It stops anyone tampering with the data in transit.','And a Certificate Authority is the trusted third party that vouches for it all.'] },
+      { tag:'ANALOGY', mission:'Think of it like mailing a locked briefcase through a courier who checks everyone\u2019s ID before delivery.', core:'The Locked Briefcase',
+        nodes:[{n:'01',t:'The Lock',d:'Only you and the site hold the key'},{n:'02',t:'The ID Check',d:'Courier verifies the address is real'},{n:'03',t:'The Tamper Seal',d:'A broken seal is rejected on arrival'},{n:'04',t:'The Notary',d:'A trusted authority signs the ID'}],
+        lines:['Lost you? Let\u2019s scrap that and redraw it.','Imagine mailing a locked briefcase through a courier.','Only you and the website hold the key. That\u2019s the encryption.','The courier checks the address is genuine before delivering. That\u2019s authentication.','A tamper seal means if anyone opens it on the way, it\u2019s rejected. That\u2019s integrity.','And a notary you both trust signs the ID. That\u2019s the Certificate Authority.'] }
+    ];
+  }
+
+  componentDidMount(){
+    this.phase='landing'; this.topicText=''; this.angle=0; this.anglesLeft=4; this.captionIdx=-1;
+    this.speaking=false; this.muted=false; this.wave=0; this._tok=0; this._helpMsg=false;
+    this._voices=[];
+    const load=()=>{ try{ this._voices=window.speechSynthesis.getVoices()||[]; }catch(e){} };
+    if(window.speechSynthesis){ load(); window.speechSynthesis.onvoiceschanged=load; }
+    this._clock=setInterval(()=>{ if(this.speaking){ this.wave++; this.forceUpdate(); } }, 110);
+    this.typeTopic();
+  }
+  componentWillUnmount(){ this.stopAll(); clearInterval(this._clock); clearInterval(this._type); }
+
+  typeTopic(){ const full='How HTTPS actually works'; let i=0; clearInterval(this._type); this._type=setInterval(()=>{ i++; this.topicText=full.slice(0,i); if(i>=full.length) clearInterval(this._type); this.forceUpdate(); },55); }
+
+  pickVoice(){ const all=this._voices||[]; const en=all.filter(v=>/^en(-|_|$)/i.test(v.lang||'')); const pool=en.length?en:all; return pool.find(v=>/samantha|aria|jenny|zira|karen|female|google us/i.test(v.name||''))||pool[0]; }
+
+  start(){ if(window.speechSynthesis){ try{ window.speechSynthesis.cancel(); window.speechSynthesis.resume(); }catch(e){} } this.phase='session'; this.angle=0; this.anglesLeft=4; this._helpMsg=false; this.forceUpdate(); this.narrate(0); }
+  replay(){ this.stopAll(); this.phase='landing'; this.topicText=''; this.forceUpdate(); this.typeTopic(); }
+
+  narrate(i){
+    const lines=this.angles[this.angle].lines;
+    if(i>=lines.length){ this.speaking=false; this.captionIdx=lines.length-1; this.forceUpdate(); return; }
+    this.captionIdx=i; this.speaking=true; this._helpMsg=false; this.forceUpdate();
+    const tok=++this._tok;
+    const advance=()=>{ if(tok!==this._tok) return; this._tok++; clearTimeout(this._fb); this._to=setTimeout(()=>this.narrate(i+1), 260); };
+    const words=lines[i].split(/\s+/).length; const est=Math.max(1600, words*370);
+    if(this.muted || !window.speechSynthesis){ this._to=setTimeout(advance, est); return; }
+    try{ const u=new SpeechSynthesisUtterance(lines[i]); const v=this.pickVoice(); if(v) u.voice=v; u.pitch=1.06; u.rate=1.0; u.onend=advance; u.onerror=advance; window.speechSynthesis.resume(); window.speechSynthesis.speak(u); this._fb=setTimeout(advance, est+2600); }
+    catch(e){ this._to=setTimeout(advance, est); }
+  }
+
+  lostMe(){ this.stopAll(); this.angle=(this.angle+1)%this.angles.length; this.anglesLeft=Math.max(0,this.anglesLeft-1); this.captionIdx=-1; this.forceUpdate(); this.narrate(0); }
+  help(){ this.stopAll(); this.speaking=true; this.captionIdx=-1; this._helpMsg=true; this.forceUpdate();
+    const say='Alright — your turn. Teach it back to me and I\u2019ll grade you.';
+    const done=()=>{ this.speaking=false; this.forceUpdate(); };
+    if(this.muted || !window.speechSynthesis){ setTimeout(done,2200); return; }
+    try{ const u=new SpeechSynthesisUtterance(say); const v=this.pickVoice(); if(v)u.voice=v; u.pitch=1.06; u.onend=done; u.onerror=done; window.speechSynthesis.speak(u); }catch(e){ setTimeout(done,2200); }
+  }
+  setTab(i){ if(i>=this.angles.length) return; this.stopAll(); this.angle=i; this.captionIdx=-1; this.forceUpdate(); this.narrate(0); }
+  stopAll(){ clearTimeout(this._to); clearTimeout(this._fb); this._tok=(this._tok||0)+1; this.speaking=false; this._helpMsg=false; if(window.speechSynthesis){ try{ window.speechSynthesis.cancel(); }catch(e){} } }
+  toggleMute(){ this.muted=!this.muted; if(this.muted && window.speechSynthesis){ try{ window.speechSynthesis.cancel(); }catch(e){} } this.forceUpdate(); }
+
+  renderVals(){
+    const A=this.angles[this.angle];
+    const lines=A.lines;
+    let caption='';
+    if(this._helpMsg) caption='Alright — your turn. Teach it back to me.';
+    else if(this.captionIdx>=0 && this.captionIdx<lines.length) caption=lines[this.captionIdx];
+    const bars=[]; for(let i=0;i<22;i++){ bars.push(this.speaking? Math.round(5+Math.abs(Math.sin(this.wave*0.5+i*0.7))*16+Math.abs(Math.sin(this.wave*0.9+i))*5) : 4); }
+    const tabIcons=['1 ◉','2 →','3 ≡','4 ⇌','5 ◷'];
+    const tabs=tabIcons.map((label,i)=>({label, onClick:()=>this.setTab(i), bg:i===this.angle?'linear-gradient(180deg,#e8814e,#d1502a)':'transparent', color:i===this.angle?'#fff':'#b0a088'}));
+    return {
+      isLanding:this.phase==='landing', isSession:this.phase==='session',
+      topic:this.phase==='landing'?(this.topicText||''):'How HTTPS actually works',
+      caretOp:(this.phase==='landing' && Math.floor(Date.now()/500)%2===0)?'1':'0',
+      chips:['How HTTPS actually works','What a database index is','Why the sky is blue','How a transformer (LLM) predicts the next word','What compound interest does over 30 years'].map(label=>({label, onClick:()=>this.start()})),
+      start:()=>this.start(), replay:()=>this.replay(),
+      lostMe:()=>this.lostMe(), help:()=>this.help(),
+      anglesLeft:this.anglesLeft, angleNum:this.angle+1,
+      ringOp:this.speaking?'1':'0', bars, caption,
+      canvasTag:A.tag, mission:A.mission, core:A.core,
+      n0:A.nodes[0], n1:A.nodes[1], n2:A.nodes[2], n3:A.nodes[3],
+      tabs,
+      toggleMute:()=>this.toggleMute(), soundLabel:this.muted?'Sound: off':'Sound: on',
+      hint:'PAL explains out loud — click Start to hear her.'
+    };
+  }
+}
+</script>
+</body>
+</html>

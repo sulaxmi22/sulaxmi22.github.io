@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;background:#e9eaee;-webkit-font-smoothing:antialiased;}
+  @keyframes co-in{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  @keyframes co-spin{to{transform:rotate(360deg);}}
+  @keyframes co-blink{0%,100%{opacity:1;}50%{opacity:.35;}}
+  .co-mono{font-family:'JetBrains Mono',monospace;}
+</style>
+</helmet>
+<div style="font-family:'Schibsted Grotesk',system-ui,sans-serif;width:100%;display:flex;flex-direction:column;align-items:center;padding:22px 14px 30px;background:#e9eaee;color:#141621;">
+
+  <div style="width:min(1080px,100%);border:1px solid #dcdee4;border-radius:16px;overflow:hidden;background:#f4f5f7;box-shadow:0 30px 80px -40px rgba(20,25,50,.4);">
+
+    <!-- top bar -->
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:15px 26px;background:#fff;border-bottom:1px solid #e6e7ec;">
+      <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:20px;font-weight:800;color:#4f46e5;letter-spacing:-.02em;">Cosign</span><span style="font-size:11px;font-weight:600;color:#6d5bd0;background:#ecebfb;border-radius:999px;padding:3px 10px;">beta</span></div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="font-size:12.5px;font-weight:600;color:#15803d;background:#e9f7ee;border-radius:999px;padding:6px 13px;">Listed on AgentBox ↗</span>
+        <span style="font-size:12.5px;font-weight:600;color:#4f46e5;background:#ecebfb;border-radius:999px;padding:6px 13px;">⚡ Powered by GMI Cloud</span>
+      </div>
+    </div>
+
+    <!-- ===== FORM PHASE ===== -->
+    <sc-if value="{{ isForm }}" hint-placeholder-val="{{ true }}">
+      <div style="padding:34px 40px 34px;">
+        <div class="co-mono" style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#4f46e5;font-weight:600;margin-bottom:14px;">AI document agent · powered by GMI Cloud</div>
+        <h1 style="font-size:clamp(32px,4.6vw,50px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:0 0 16px;">Your documents.<br>Any form. Zero mistakes.</h1>
+        <p style="font-size:16.5px;line-height:1.55;color:#5d6270;max-width:600px;margin:0 0 30px;">Millions lose housing, jobs, and legal status — not because they weren't qualified, but because they made a mistake on a form they didn't understand.</p>
+
+        <div style="background:#fff;border:1px solid #e6e7ec;border-radius:16px;padding:24px 26px;margin-bottom:16px;">
+          <div class="co-mono" style="font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#9096a4;margin-bottom:16px;">Step 1 — choose a form</div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <sc-for list="{{ forms }}" as="f" hint-placeholder-count="6">
+              <div style="border:1.5px solid {{ f.border }};background:{{ f.bg }};border-radius:11px;padding:14px 16px;min-width:150px;cursor:pointer;transition:all .3s;">
+                <div style="font-size:15px;font-weight:600;color:#141621;">{{ f.name }}</div>
+                <div class="co-mono" style="font-size:11.5px;color:#9096a4;margin-top:3px;">{{ f.kind }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #e6e7ec;border-radius:16px;padding:24px 26px;margin-bottom:22px;">
+          <div class="co-mono" style="font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#9096a4;margin-bottom:16px;">Step 2 — your supporting documents</div>
+          <div style="border:1.5px dashed {{ dropBorder }};border-radius:12px;padding:26px;text-align:center;background:{{ dropBg }};transition:all .3s;">
+            <sc-if value="{{ noDocs }}" hint-placeholder-val="{{ true }}">
+              <div><div style="font-size:20px;color:#b6bcc9;">↑</div><div style="font-size:15px;font-weight:600;margin-top:6px;">Drop files or click to upload</div><div style="font-size:13px;color:#9096a4;margin-top:4px;">ID, pay stubs, bank statements — multiple files OK</div></div>
+            </sc-if>
+            <sc-if value="{{ hasDocs }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                <sc-for list="{{ docs }}" as="d" hint-placeholder-count="2">
+                  <span style="display:inline-flex;align-items:center;gap:8px;border:1px solid #d7d9e0;background:#f7f8fa;border-radius:9px;padding:9px 14px;font-size:13.5px;"><span class="co-mono" style="font-size:10px;font-weight:600;color:#4f46e5;background:#ecebfb;border-radius:4px;padding:2px 6px;">{{ d.ext }}</span>{{ d.name }} <span style="color:#15803d;">✓</span></span>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:16px;">
+          <div onClick="{{ replay }}" style="border-radius:11px;background:{{ ctaBg }};color:#fff;padding:15px 28px;font-size:16px;font-weight:600;cursor:pointer;">{{ ctaLabel }}</div>
+          <span style="font-size:14px;color:#9096a4;">{{ ctaHint }}</span>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ===== AGENT PHASE ===== -->
+    <sc-if value="{{ isAgent }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:40px 40px 48px;text-align:center;animation:co-in .4s both;">
+        <div style="font-size:20px;font-weight:600;color:#5d6270;margin-bottom:14px;">Agent at work…</div>
+        <div style="display:flex;gap:10px;justify-content:center;align-items:center;margin-bottom:36px;flex-wrap:wrap;">
+          <span style="font-size:12.5px;font-weight:600;color:#a16207;background:#fdf6e3;border:1px solid #f0e0b0;border-radius:999px;padding:5px 13px;">Claude Sonnet 4.6</span>
+          <span style="color:#b6bcc9;">+</span>
+          <span style="font-size:12.5px;font-weight:600;color:#15803d;background:#e9f7ee;border:1px solid #bfe3c9;border-radius:999px;padding:5px 13px;">NVIDIA Nemotron Ultra</span>
+          <span style="font-size:13px;color:#9096a4;">via GMI Cloud</span>
+        </div>
+
+        <div style="max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:6px;text-align:left;">
+          <sc-for list="{{ steps }}" as="s" hint-placeholder-count="6">
+            <div style="display:flex;gap:16px;padding:15px 18px;border-radius:12px;background:{{ s.rowBg }};transition:background .3s;">
+              <span style="flex:none;width:22px;text-align:center;font-size:15px;color:{{ s.iconColor }};">{{ s.icon }}</span>
+              <div style="flex:1;opacity:{{ s.opacity }};">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><span style="font-size:16px;font-weight:600;color:{{ s.titleColor }};">{{ s.title }}</span><sc-if value="{{ s.hasModel }}" hint-placeholder-val="{{ false }}"><span class="co-mono" style="font-size:10px;font-weight:600;letter-spacing:.06em;color:{{ s.modelColor }};background:{{ s.modelBg }};border-radius:5px;padding:2px 8px;">{{ s.model }}</span></sc-if></div>
+                <div style="font-size:13.5px;color:#9096a4;line-height:1.45;margin-top:4px;">{{ s.desc }}</div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ===== RESULT PHASE ===== -->
+    <sc-if value="{{ isResult }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:32px 40px 40px;animation:co-in .4s both;">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;">
+          <span style="width:42px;height:42px;border-radius:50%;background:#e9f7ee;display:flex;align-items:center;justify-content:center;color:#15803d;font-size:20px;">✓</span>
+          <div><div style="font-size:24px;font-weight:800;letter-spacing:-.02em;">Form ready — IRS W-9</div><div style="font-size:14px;color:#5d6270;">14 fields filled · 0 errors · 4 compliance checks passed</div></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:16px;">
+          <!-- filled pdf preview -->
+          <div style="border:1px solid #e6e7ec;border-radius:14px;background:#fff;overflow:hidden;">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:13px 18px;border-bottom:1px solid #eef0f3;background:#fbfbfc;"><span class="co-mono" style="font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#9096a4;">Filled PDF · w-9.pdf</span><span style="font-size:11px;color:#15803d;">● complete</span></div>
+            <div style="padding:22px 24px;">
+              <div style="font-size:13px;font-weight:700;margin-bottom:2px;">Form W-9</div>
+              <div style="font-size:11px;color:#9096a4;margin-bottom:16px;">Request for Taxpayer Identification Number</div>
+              <sc-for list="{{ fields }}" as="fl" hint-placeholder-count="6">
+                <div style="display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #f1f2f4;">
+                  <span style="font-size:12.5px;color:#9096a4;">{{ fl.label }}</span>
+                  <span class="co-mono" style="font-size:12.5px;font-weight:500;color:#141621;background:#f3f2fd;border-radius:4px;padding:1px 7px;">{{ fl.value }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <!-- compliance -->
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div style="border:1px solid #e6e7ec;border-radius:14px;background:#fff;padding:20px;">
+              <div class="co-mono" style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9096a4;margin-bottom:14px;">Compliance analysis</div>
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <sc-for list="{{ checks }}" as="c" hint-placeholder-count="4">
+                  <div style="display:flex;gap:11px;"><span style="color:#15803d;flex:none;">✓</span><div><div style="font-size:14px;font-weight:500;line-height:1.35;">{{ c.text }}</div><div class="co-mono" style="font-size:11px;color:#a2a7b2;margin-top:2px;">{{ c.cite }}</div></div></div>
+                </sc-for>
+              </div>
+            </div>
+            <div style="border-radius:14px;background:#4f46e5;color:#fff;padding:18px;text-align:center;font-size:15px;font-weight:600;cursor:pointer;">Download filled PDF ↓</div>
+            <div style="font-size:12.5px;color:#9096a4;text-align:center;">Every value is traceable to a source document and a legal citation.</div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap;justify-content:center;">
+    <button onClick="{{ replay }}" style="display:flex;align-items:center;gap:8px;border:1px solid #cfd2da;background:#fff;color:#141621;border-radius:999px;padding:10px 18px;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>Replay</button>
+    <span class="co-mono" style="font-size:12.5px;color:#9096a4;">{{ phaseLabel }}</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  FORM_END=2400; AGENT_END=9200; RESULT_HOLD=15000;
+  componentDidMount(){ this.clock=0; this._last=performance.now(); this.playing=true; this._tick(); }
+  componentWillUnmount(){ this.playing=false; cancelAnimationFrame(this._raf); }
+  _tick=()=>{ if(!this.playing) return; const n=performance.now(); this.clock+=n-this._last; this._last=n; if(this.clock>=this.RESULT_HOLD) this.clock=0; this.forceUpdate(); this._raf=requestAnimationFrame(this._tick); };
+  replay(){ this.clock=0; this._last=performance.now(); if(!this.playing){ this.playing=true; this._tick(); } else this.forceUpdate(); }
+
+  renderVals(){
+    const T=this.clock||0;
+    const isForm=T<this.FORM_END, isAgent=T>=this.FORM_END&&T<this.AGENT_END, isResult=T>=this.AGENT_END;
+    const selected=T>600; const docsIn=T>1300;
+
+    const fdef=[['IRS W-9','tax'],['IRS W-4','tax'],['CA Lease Agreement','rental'],['USCIS I-9','employment'],['USCIS I-765 (EAD)','immigration'],['Upload any PDF','custom form']];
+    const forms=fdef.map((f,i)=>({name:f[0],kind:f[1], border:(selected&&i===0)?'#4f46e5':'#e6e7ec', bg:(selected&&i===0)?'#f3f2fd':'#fff'}));
+
+    const docs=[{ext:'JPG',name:"Driver's license"},{ext:'PDF',name:'Pay stub — June'}];
+
+    // agent steps
+    const sdef=[
+      {title:'Reading form structure', desc:'Parsing all AcroForm fields and detecting the document domain', model:'', color:''},
+      {title:'Extracting from your documents', desc:'Vision model reads every field on your ID, pay stub, or any document — including non-English text', model:'CLAUDE SONNET 4.6', color:'gold'},
+      {title:'Normalizing to US format', desc:'Nemotron converts names, dates, and addresses into US form-ready standard', model:'NVIDIA NEMOTRON ULTRA', color:'green'},
+      {title:'Mapping fields intelligently', desc:'Nemotron maps your extracted data to the exact AcroForm field IDs in the PDF', model:'NVIDIA NEMOTRON ULTRA', color:'green'},
+      {title:'Running compliance analysis', desc:'Checking income ratios, required fields, fee caps, and legal rules with citations', model:'', color:''},
+      {title:'Generating filled PDF', desc:'Writing values into the fillable PDF and flattening the output', model:'', color:''}
+    ];
+    const ap=Math.max(0,(T-this.FORM_END)/(this.AGENT_END-this.FORM_END));
+    const perStep=1/sdef.length;
+    const steps=sdef.map((s,i)=>{
+      const startF=i*perStep, endF=(i+1)*perStep;
+      let state = ap>=endF ? 'done' : (ap>=startF ? 'active' : 'pending');
+      if(isResult) state='done';
+      const done=state==='done', active=state==='active';
+      const mColor = s.color==='gold'?'#a16207':'#15803d';
+      const mBg = s.color==='gold'?'#fdf6e3':'#e9f7ee';
+      return {
+        title:s.title, desc:s.desc, hasModel:!!s.model, model:s.model,
+        modelColor: active?mColor:(done?mColor:'#b6bcc9'), modelBg: (active||done)?mBg:'#eef0f3',
+        icon: done?'✓':(active?'▸':'○'), iconColor: done?'#15803d':(active?'#4f46e5':'#c2c6cf'),
+        titleColor: done?'#15803d':(active?'#4f46e5':'#9096a4'),
+        rowBg: active?'#f3f2fd':'transparent',
+        opacity: (done||active)?'1':'.55'
+      };
+    });
+
+    const fields=[
+      {label:'Name', value:'Sulaxmi Raskar'},
+      {label:'Business name', value:'—'},
+      {label:'Federal tax classification', value:'Individual'},
+      {label:'Address', value:'1240 Alma St, Apt 3'},
+      {label:'City, State, ZIP', value:'San Jose, CA 95126'},
+      {label:'Taxpayer ID (SSN)', value:'•••-••-4471'}
+    ];
+    const checks=[
+      {text:'TIN matches IRS 9-digit format', cite:'26 CFR 301.6109-1'},
+      {text:'Name line matches SSN record', cite:'IRS W-9 Instr. line 1'},
+      {text:'Tax classification box consistent', cite:'W-9 Part I'},
+      {text:'Signature & date present', cite:'W-9 Part II'}
+    ];
+
+    return {
+      isForm, isAgent, isResult,
+      forms, noDocs:!docsIn, hasDocs:docsIn, docs,
+      dropBorder: docsIn?'#bfe3c9':'#d7d9e0', dropBg: docsIn?'#f5fbf7':'#fbfbfc',
+      ctaBg: isForm && T>this.FORM_END-500 ? '#6d5bd0' : '#8b7ff0',
+      ctaLabel: (T>this.FORM_END-500)?'Analyzing…':'Analyze & Fill →',
+      ctaHint:'Claude Sonnet + Nemotron will read, normalize, map, and check.',
+      steps, fields, checks,
+      phaseLabel: isResult?'complete · w-9 filled':(isAgent?'agent running':'ready'),
+      replay:()=>this.replay()
+    };
+  }
+}
+</script>
+</body>
+</html>

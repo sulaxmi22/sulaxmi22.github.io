@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;background:#05070a;-webkit-font-smoothing:antialiased;}
+  @keyframes lf-pulse{0%,100%{opacity:.5;transform:scale(1);}50%{opacity:1;transform:scale(1.25);}}
+  @keyframes lf-glow{0%,100%{opacity:.6;}50%{opacity:1;}}
+  @keyframes lf-in{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+  @keyframes lf-spin{to{transform:rotate(360deg);}}
+</style>
+</helmet>
+<div style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;width:100%;display:flex;flex-direction:column;align-items:center;padding:22px 14px 30px;background:radial-gradient(120% 90% at 50% -10%, #0d1a14 0%, #05070a 55%);color:#fff;">
+
+  <div style="width:min(1040px,100%);border:1px solid rgba(255,255,255,.09);border-radius:16px;overflow:hidden;box-shadow:0 40px 120px -34px rgba(62,233,164,.22),0 20px 60px -20px rgba(0,0,0,.6);">
+
+    <!-- title bar -->
+    <div style="display:flex;align-items:center;gap:8px;padding:11px 15px;background:#0d130f;border-bottom:1px solid rgba(255,255,255,.06);">
+      <span style="width:11px;height:11px;border-radius:50%;background:#ff5f57;"></span>
+      <span style="width:11px;height:11px;border-radius:50%;background:#febc2e;"></span>
+      <span style="width:11px;height:11px;border-radius:50%;background:#28c840;"></span>
+      <div style="flex:1;text-align:center;font-size:12.5px;color:#5f8a75;font-family:'JetBrains Mono',monospace;">lifeline · clinical-trial matcher on runpod flash</div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:#3ee9a4;font-weight:700;letter-spacing:.06em;font-family:'JetBrains Mono',monospace;">
+        <span style="width:7px;height:7px;border-radius:50%;background:#3ee9a4;display:inline-block;animation:lf-pulse 1.4s infinite;"></span>{{ liveLabel }}
+      </div>
+    </div>
+
+    <!-- ============ FORM PHASE ============ -->
+    <sc-if value="{{ isForm }}" hint-placeholder-val="{{ true }}">
+      <div style="background:#f1ece2;color:#1f2a24;">
+        <div style="background:#123a2c;color:#eae4d3;padding:13px 26px;font-size:13.5px;line-height:1.5;display:flex;gap:12px;align-items:flex-start;">
+          <span style="flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid #cdbb7a;color:#cdbb7a;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;">!</span>
+          <div><span style="color:#e0c579;font-weight:700;">Lifeline is an information tool, not medical advice.</span> Always confirm eligibility and decisions with a licensed clinician. We never diagnose or recommend treatment — only surface options to discuss with your doctor.</div>
+        </div>
+
+        <div style="padding:34px 40px 44px;">
+          <div style="text-align:center;margin-bottom:26px;">
+            <div style="display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #e2dccd;border-radius:999px;padding:7px 16px;font-size:13px;color:#2f5f4a;font-weight:500;margin-bottom:18px;"><span style="width:8px;height:8px;border-radius:50%;background:#22a35a;display:inline-block;"></span>Live from ClinicalTrials.gov · 500,000+ studies</div>
+            <div style="font-family:'Newsreader',serif;font-style:italic;font-weight:600;font-size:clamp(46px,6vw,72px);color:#14503f;line-height:1;">Lifeline</div>
+            <p style="font-size:16px;line-height:1.55;color:#54605a;max-width:560px;margin:18px auto 0;">Thousands of clinical trials. Dense, doctor-facing criteria. One specific person. Lifeline reads it all and hands you a plain-language shortlist — <strong style="color:#1f2a24;">in under 90 seconds, instead of weeks.</strong></p>
+          </div>
+
+          <div style="max-width:820px;margin:0 auto;">
+            <div style="font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#7c8a83;font-weight:700;margin-bottom:12px;">Try an example</div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:26px;">
+              <div style="border:1px solid {{ ex0border }};background:#faf7f0;border-radius:14px;padding:18px;box-shadow:{{ ex0glow }};">
+                <div style="font-family:'Newsreader',serif;font-weight:600;font-size:17px;color:#14503f;margin-bottom:6px;">Metastatic HER2+ breast cancer</div>
+                <div style="font-size:13.5px;color:#6b756f;">54-year-old woman in San Jose, prior chemo</div>
+              </div>
+              <div style="border:1px solid #e8e1d2;background:#faf7f0;border-radius:14px;padding:18px;">
+                <div style="font-family:'Newsreader',serif;font-weight:600;font-size:17px;color:#14503f;margin-bottom:6px;">Pediatric epilepsy</div>
+                <div style="font-size:13.5px;color:#6b756f;">9-year-old with drug-resistant seizures</div>
+              </div>
+              <div style="border:1px solid #e8e1d2;background:#faf7f0;border-radius:14px;padding:18px;">
+                <div style="font-family:'Newsreader',serif;font-weight:600;font-size:17px;color:#14503f;margin-bottom:6px;">Type 2 diabetes</div>
+                <div style="font-size:13.5px;color:#6b756f;">61-year-old, poor glucose control</div>
+              </div>
+            </div>
+
+            <div style="background:#fdfbf6;border:1px solid #e8e1d2;border-radius:20px;padding:30px 32px;">
+              <div style="font-size:14px;font-weight:600;margin-bottom:9px;">Condition or diagnosis</div>
+              <div style="border:1px solid {{ condBorder }};border-radius:11px;background:#faf7f0;padding:14px 16px;font-size:15px;color:{{ condColor }};margin-bottom:12px;">{{ condDisplay }}</div>
+              <div style="display:flex;gap:8px;margin-bottom:22px;">
+                <span style="font-size:13px;border:1px solid {{ chipBorder }};background:{{ chipBg }};color:{{ chipColor }};border-radius:999px;padding:6px 14px;">breast cancer</span>
+                <span style="font-size:13px;border:1px solid #e2dccd;color:#6b756f;border-radius:999px;padding:6px 14px;">epilepsy</span>
+                <span style="font-size:13px;border:1px solid #e2dccd;color:#6b756f;border-radius:999px;padding:6px 14px;">type 2 diabetes</span>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
+                <div>
+                  <div style="font-size:14px;font-weight:600;margin-bottom:9px;">Age</div>
+                  <div style="border:1px solid #e2dccd;border-radius:11px;background:#faf7f0;padding:13px 16px;font-size:15px;color:{{ fieldColor }};">{{ ageDisplay }}</div>
+                </div>
+                <div>
+                  <div style="font-size:14px;font-weight:600;margin-bottom:9px;">Sex</div>
+                  <div style="border:1px solid #e2dccd;border-radius:11px;background:#faf7f0;padding:13px 16px;font-size:15px;color:{{ fieldColor }};display:flex;justify-content:space-between;align-items:center;">{{ sexDisplay }}<span style="color:#9aa39d;">⌄</span></div>
+                </div>
+              </div>
+
+              <div style="font-size:14px;font-weight:600;margin-bottom:9px;">Location</div>
+              <div style="border:1px solid #e2dccd;border-radius:11px;background:#faf7f0;padding:13px 16px;font-size:15px;color:{{ fieldColor }};margin-bottom:20px;">{{ locDisplay }}</div>
+
+              <div style="font-size:14px;font-weight:600;margin-bottom:9px;">Prior treatments</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;min-height:22px;">
+                <sc-for list="{{ treatments }}" as="t" hint-placeholder-count="1">
+                  <span style="font-size:13px;background:#e7f0ea;color:#1f5f45;border-radius:999px;padding:6px 14px;">{{ t }}</span>
+                </sc-for>
+              </div>
+
+              <div onClick="{{ replay }}" style="border-radius:14px;background:{{ ctaBg }};color:#fff;padding:18px;text-align:center;font-size:17px;font-weight:700;cursor:pointer;transform:{{ ctaTransform }};box-shadow:{{ ctaShadow }};transition:transform .12s ease;">{{ ctaLabel }}</div>
+              <div style="text-align:center;font-size:13px;color:#8a938c;margin-top:14px;">We search live, currently-recruiting trials. Takes about 90 seconds.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ============ COMPUTE PHASE ============ -->
+    <sc-if value="{{ isCompute }}" hint-placeholder-val="{{ false }}">
+      <div style="background:#060b09;background-image:repeating-linear-gradient(0deg,rgba(62,233,164,.035) 0 1px,transparent 1px 46px),repeating-linear-gradient(90deg,rgba(62,233,164,.035) 0 1px,transparent 1px 46px);color:#cbd5cf;font-family:'JetBrains Mono',monospace;padding:26px 28px 30px;">
+
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px;">
+          <div style="display:flex;align-items:baseline;gap:12px;"><span style="font-family:'Newsreader',serif;font-style:italic;font-weight:600;font-size:26px;color:#3ee9a4;">Lifeline</span><span style="font-size:13px;letter-spacing:.2em;color:#6b8a7c;">COMPUTE</span></div>
+          <div style="font-size:14px;color:#8aa598;">elapsed <span style="color:#e6efe9;">{{ elapsed }}</span></div>
+        </div>
+
+        <div style="border:1px solid rgba(62,233,164,.3);border-radius:12px;background:rgba(62,233,164,.06);padding:13px 18px;font-size:13.5px;color:#c7e6d8;margin-bottom:20px;"><span style="color:#3ee9a4;">●</span> <span style="color:#3ee9a4;font-weight:700;">LIVE — real RunPod Flash workers.</span> Worker counts and timings below are live telemetry.</div>
+
+        <sc-if value="{{ showCta }}" hint-placeholder-val="{{ false }}">
+          <div onClick="{{ openResults }}" style="background:#3ee9a4;color:#04120c;border-radius:14px;padding:22px;text-align:center;font-size:21px;font-weight:700;cursor:pointer;margin-bottom:20px;box-shadow:0 0 55px -12px rgba(62,233,164,.6);font-family:system-ui,sans-serif;letter-spacing:-.01em;">See your {{ matched }} matched trials  →</div>
+        </sc-if>
+
+        <!-- pipeline -->
+        <div style="border:1px solid rgba(255,255,255,.08);border-radius:14px;background:rgba(255,255,255,.015);padding:22px 20px;margin-bottom:18px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+            <span style="font-size:13px;letter-spacing:.2em;color:#8aa598;">PIPELINE</span>
+            <div style="display:flex;gap:16px;font-size:11.5px;color:#8aa598;">
+              <span><span style="color:#3ee9a4;">■</span> GPU</span><span><span style="color:#60a5fa;">■</span> CPU</span><span><span style="color:#c084fc;">■</span> CLAUDE</span>
+            </div>
+          </div>
+          <div style="display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;">
+            <sc-for list="{{ stages }}" as="st" hint-placeholder-count="5">
+              <div style="display:flex;align-items:center;gap:8px;flex:1 1 130px;">
+                <div style="flex:1;border:1px solid {{ st.border }};background:{{ st.bg }};border-radius:11px;padding:13px 15px;box-shadow:{{ st.glow }};">
+                  <div style="display:flex;align-items:center;justify-content:space-between;">
+                    <span style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:{{ st.nameColor }};"><span style="width:8px;height:8px;border-radius:50%;background:{{ st.dot }};display:inline-block;"></span>{{ st.name }}</span>
+                    <span style="color:#3ee9a4;font-size:14px;">{{ st.check }}</span>
+                  </div>
+                  <div style="font-size:11px;letter-spacing:.12em;color:#6b8a7c;margin-top:6px;">{{ st.sub }}</div>
+                </div>
+                <span style="color:#3a4a42;font-size:14px;">{{ st.arrow }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="font-size:13px;color:#9fc4b3;margin-bottom:16px;"><span style="color:#3ee9a4;">●</span> {{ statusLine }}</div>
+
+        <!-- infra card -->
+        <div style="border:1px solid rgba(167,139,250,.22);border-radius:14px;background:rgba(167,139,250,.04);padding:22px 22px;margin-bottom:18px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+            <span style="font-size:13px;letter-spacing:.18em;color:#b8a5f5;">RUNPOD SERVERLESS · INFRASTRUCTURE</span>
+            <span style="font-size:11px;color:#c084fc;border:1px solid rgba(192,132,252,.35);border-radius:999px;padding:3px 10px;"><span style="animation:lf-pulse 1.4s infinite;display:inline-block;">●</span> LIVE</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 40px;font-size:13.5px;">
+            <div style="display:flex;justify-content:space-between;"><span style="color:#7d9488;">PROVIDER</span><span style="color:#8fd6ff;">RunPod Serverless</span></div>
+            <div style="display:flex;justify-content:space-between;gap:16px;"><span style="color:#7d9488;">EMBED</span><span style="color:#3ee9a4;text-align:right;">{{ embedId }}</span></div>
+            <div style="display:flex;justify-content:space-between;"><span style="color:#7d9488;">CALLING</span><span style="color:#cbd5cf;">api.runpod.ai</span></div>
+            <div style="display:flex;justify-content:space-between;gap:16px;"><span style="color:#7d9488;">RERANK</span><span style="color:#3ee9a4;text-align:right;">{{ rerankId }}</span></div>
+            <div style="display:flex;justify-content:space-between;"><span style="color:#7d9488;">GPU</span><span style="color:#3ee9a4;">{{ gpuName }}</span></div>
+            <div style="display:flex;justify-content:space-between;"><span style="color:#7d9488;">EMBED MODEL</span><span style="color:#cbd5cf;">bge-base-en-v1.5</span></div>
+            <div style="display:flex;justify-content:space-between;"><span style="color:#7d9488;">GPU CALLS</span><span style="color:#cbd5cf;">{{ gpuCalls }}</span></div>
+            <div style="display:flex;justify-content:space-between;"><span style="color:#7d9488;">VECTORS</span><span style="color:#cbd5cf;">{{ vectorsField }}</span></div>
+          </div>
+          <div style="margin-top:20px;">
+            <div style="font-size:13px;letter-spacing:.1em;color:#7d9488;margin-bottom:10px;">DATA SOURCES</div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <sc-for list="{{ dataSources }}" as="d" hint-placeholder-count="1">
+                <span style="border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:6px 13px;font-size:12.5px;color:#c7d6ce;"><span style="color:{{ d.c }};">●</span> {{ d.t }}</span>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+
+        <!-- charts -->
+        <div style="display:grid;grid-template-columns:1fr 1.35fr;gap:16px;margin-bottom:18px;">
+          <div style="border:1px solid rgba(255,255,255,.08);border-radius:14px;background:rgba(255,255,255,.015);padding:20px;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:16px;"><span style="font-size:13px;letter-spacing:.14em;color:#8aa598;">GPU WORKERS</span><span style="font-size:14px;color:#3ee9a4;font-weight:600;">{{ activeCount }} / 8 active</span></div>
+            <div style="display:flex;align-items:flex-end;gap:6px;height:128px;">
+              <sc-for list="{{ bars }}" as="b" hint-placeholder-count="8">
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;">
+                  <div style="width:100%;background:{{ b.color }};border-radius:5px 5px 0 0;height:{{ b.h }}px;box-shadow:{{ b.glow }};transition:height .18s ease,background .3s;"></div>
+                  <span style="font-size:10px;color:#5f7a6d;margin-top:6px;">{{ b.i }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="font-size:12px;color:#6b8a7c;text-align:center;margin-top:12px;">{{ workerNote }}</div>
+          </div>
+
+          <div style="border:1px solid rgba(255,255,255,.08);border-radius:14px;background:rgba(255,255,255,.015);padding:20px;">
+            <div style="font-size:13px;letter-spacing:.14em;color:#8aa598;margin-bottom:14px;">ACTIVE WORKERS OVER TIME</div>
+            <div style="display:flex;gap:10px;">
+              <div style="display:flex;flex-direction:column;justify-content:space-between;font-size:10px;color:#5f7a6d;height:130px;padding:6px 0;"><span>8</span><span>4</span><span>0</span></div>
+              <svg viewBox="0 0 320 130" preserveAspectRatio="none" style="flex:1;height:130px;overflow:visible;">
+                <defs><linearGradient id="lffill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ee9a4" stop-opacity="0.35"/><stop offset="1" stop-color="#3ee9a4" stop-opacity="0"/></linearGradient></defs>
+                <line x1="0" y1="12" x2="320" y2="12" stroke="rgba(255,255,255,.06)" stroke-dasharray="2 4"/>
+                <line x1="0" y1="65" x2="320" y2="65" stroke="rgba(255,255,255,.06)" stroke-dasharray="2 4"/>
+                <line x1="0" y1="118" x2="320" y2="118" stroke="rgba(62,233,164,.35)" stroke-dasharray="3 4"/>
+                <path d="{{ areaPath }}" fill="url(#lffill)" stroke="none"></path>
+                <path d="{{ linePath }}" fill="none" stroke="#3ee9a4" stroke-width="2.2" stroke-linejoin="round"></path>
+                <circle cx="{{ dotX }}" cy="{{ dotY }}" r="4" fill="#3ee9a4"><animate attributeName="opacity" values="1;.4;1" dur="1.2s" repeatCount="indefinite"/></circle>
+              </svg>
+            </div>
+            <div style="text-align:right;font-size:11px;color:#6b8a7c;margin-top:6px;">{{ elapsed }} elapsed</div>
+          </div>
+        </div>
+
+        <!-- stats -->
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px;">
+          <sc-for list="{{ stats }}" as="s" hint-placeholder-count="6">
+            <div style="border:1px solid rgba(255,255,255,.08);border-radius:14px;background:rgba(255,255,255,.015);padding:18px 20px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><span style="font-size:12px;letter-spacing:.12em;color:#7d9488;">{{ s.label }}</span><span style="font-size:10px;color:#f0b429;border:1px solid rgba(240,180,41,.35);border-radius:5px;padding:1px 6px;">{{ s.est }}</span></div>
+              <div style="font-size:34px;font-weight:700;color:{{ s.color }};line-height:1;">{{ s.value }}</div>
+              <div style="font-size:12px;color:#6b8a7c;margin-top:8px;">{{ s.sub }}</div>
+            </div>
+          </sc-for>
+        </div>
+
+        <!-- activity log -->
+        <div style="border:1px solid rgba(255,255,255,.08);border-radius:14px;background:rgba(255,255,255,.015);padding:18px 20px;margin-bottom:18px;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:14px;"><span style="font-size:13px;letter-spacing:.14em;color:#8aa598;"><span style="color:#3ee9a4;">●</span> ACTIVITY LOG</span><span style="font-size:12px;color:#6b8a7c;">{{ logCount }} events</span></div>
+          <div style="display:flex;flex-direction:column;gap:7px;font-size:12.5px;">
+            <sc-for list="{{ logs }}" as="g" hint-placeholder-count="4">
+              <div style="display:flex;gap:14px;animation:lf-in .3s ease both;"><span style="color:#5f7a6d;flex:none;width:42px;">{{ g.t }}</span><span style="color:{{ g.color }};">{{ g.text }}</span></div>
+            </sc-for>
+          </div>
+        </div>
+
+        <!-- efficiency -->
+        <div style="border:1px solid rgba(255,255,255,.08);border-radius:14px;background:rgba(255,255,255,.015);padding:20px;">
+          <div style="font-size:13px;letter-spacing:.14em;color:#8aa598;margin-bottom:16px;">EFFICIENCY</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <div style="border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:18px;">
+              <div style="font-size:12px;letter-spacing:.1em;color:#7d9488;margin-bottom:12px;">ALWAYS-ON GPU (TRADITIONAL)</div>
+              <div style="font-size:30px;font-weight:700;color:#cbd5cf;">~$17<span style="font-size:15px;color:#7d9488;">/day</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:#7d9488;margin:14px 0 6px;"><span>idle</span><span>98%</span></div>
+              <div style="height:6px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;"><div style="height:100%;width:98%;background:#7d6b3a;"></div></div>
+              <div style="font-size:11.5px;color:#6b8a7c;margin-top:8px;">billed 24/7 — wasted while idle</div>
+            </div>
+            <div style="border:1px solid rgba(62,233,164,.4);border-radius:12px;padding:18px;box-shadow:0 0 40px -14px rgba(62,233,164,.5);background:rgba(62,233,164,.05);">
+              <div style="font-size:12px;letter-spacing:.1em;color:#3ee9a4;margin-bottom:12px;">RUNPOD FLASH (THIS RUN)</div>
+              <div style="font-size:30px;font-weight:700;color:#3ee9a4;">{{ costDisplay }}</div>
+              <div style="font-size:11.5px;color:#7d9488;margin:14px 0 6px;">utilization while active</div>
+              <div style="height:6px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;"><div style="height:100%;width:{{ utilPct }};background:#3ee9a4;transition:width .3s;"></div></div>
+              <div style="font-size:11.5px;color:#3ee9a4;margin-top:8px;">scaled to zero — $0 while idle</div>
+            </div>
+          </div>
+          <div style="margin-top:16px;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <span style="font-size:12px;letter-spacing:.14em;color:#7d9488;">FOR THIS WORKLOAD</span>
+            <span style="font-size:18px;font-weight:700;color:#3ee9a4;">{{ verdict }}</span>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ============ RESULTS PHASE (page 3) ============ -->
+    <sc-if value="{{ isResults }}" hint-placeholder-val="{{ false }}">
+      <div style="background:#f1ece2;color:#1f2a24;">
+        <div style="background:#123a2c;color:#eae4d3;padding:13px 26px;font-size:13.5px;line-height:1.5;display:flex;gap:12px;align-items:flex-start;">
+          <span style="flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid #cdbb7a;color:#cdbb7a;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;">!</span>
+          <div><span style="color:#e0c579;font-weight:700;">Lifeline is an information tool, not medical advice.</span> Always confirm eligibility and decisions with a licensed clinician. We never diagnose or recommend treatment — only surface options to discuss with your doctor.</div>
+        </div>
+        <div style="padding:34px 40px 52px;">
+          <div style="display:flex;gap:26px;font-size:14px;margin-bottom:22px;font-family:system-ui,sans-serif;">
+            <span onClick="{{ replay }}" style="cursor:pointer;color:#14503f;font-weight:600;">← New search</span>
+            <span onClick="{{ back }}" style="cursor:pointer;color:#6b756f;">View compute dashboard ↗</span>
+          </div>
+          <h2 style="font-family:'Newsreader',serif;font-weight:600;font-size:clamp(32px,4.4vw,54px);line-height:1.08;letter-spacing:-.01em;margin:0 0 10px;">We searched <span style="color:#147a56;">2,471 active trials</span> and found these {{ matched }} to ask your doctor about.</h2>
+          <div style="font-size:16px;color:#6b756f;margin-bottom:30px;">For breast cancer</div>
+
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <sc-for list="{{ trials }}" as="tr" hint-placeholder-count="3">
+              <div style="background:#fdfbf6;border:1px solid #e8e1d2;border-radius:20px;padding:28px 30px;display:grid;grid-template-columns:1.7fr 1fr;gap:28px;">
+                <div>
+                  <p style="font-size:15px;line-height:1.55;color:#54605a;margin:0 0 14px;">Based on the listed criteria, this trial might be a fit — but only the study team can confirm. Bring it to your doctor to discuss.</p>
+                  <h3 style="font-family:'Newsreader',serif;font-weight:600;font-size:24px;color:#14503f;margin:0 0 12px;">{{ tr.title }}</h3>
+                  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap;">
+                    <span style="display:inline-flex;align-items:center;gap:7px;background:#e7f0ea;color:#1f7a52;border-radius:999px;padding:5px 13px;font-size:13px;"><span style="width:7px;height:7px;border-radius:50%;background:#22a35a;display:inline-block;"></span>{{ tr.status }}</span>
+                    <span style="font-size:13.5px;color:#6b756f;">📍 {{ tr.loc }}</span>
+                  </div>
+                  <div style="font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:#1f7a52;font-weight:700;margin-bottom:10px;">Why you might qualify</div>
+                  <div style="display:flex;gap:10px;font-size:15px;margin-bottom:20px;"><span style="color:#22a35a;">✓</span><span>{{ tr.why }}</span></div>
+                  <div style="border:1px solid #e4dccd;border-radius:14px;background:#f6f2e9;padding:18px;">
+                    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;"><span style="font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#7c8a83;font-weight:700;">Recent context</span><span style="font-size:11px;background:#e0ead9;color:#3a6b4f;border-radius:6px;padding:2px 8px;">via Bright Data</span></div>
+                    <div style="font-size:14.5px;color:#14503f;font-weight:600;margin-bottom:4px;">{{ tr.ctxTitle }}</div>
+                    <p style="font-size:13.5px;line-height:1.5;color:#6b756f;margin:0 0 10px;">{{ tr.ctx }}</p>
+                    <div style="font-size:12.5px;color:#8a938c;font-family:'JetBrains Mono',monospace;">{{ tr.ctx2 }}</div>
+                  </div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:14px;">
+                  <div style="background:#f3e6c9;border-radius:14px;padding:16px 18px;">
+                    <div style="font-family:'Newsreader',serif;font-weight:600;font-size:18px;color:#a06a1a;margin-bottom:10px;"><span style="color:#c9852b;">●</span> Possibly eligible</div>
+                    <div style="display:flex;justify-content:space-between;font-size:11.5px;letter-spacing:.08em;color:#8a6a2e;margin-bottom:6px;"><span>CONFIDENCE</span><span>{{ tr.confPct }}</span></div>
+                    <div style="height:7px;border-radius:5px;background:rgba(160,106,26,.2);overflow:hidden;"><div style="height:100%;width:{{ tr.confPct }};background:#c9852b;"></div></div>
+                  </div>
+                  <div style="background:#f6f2e9;border:1px solid #e8e1d2;border-radius:14px;padding:18px;">
+                    <div style="font-size:14px;font-weight:700;margin-bottom:8px;">What to do next</div>
+                    <p style="font-size:13.5px;line-height:1.5;color:#6b756f;margin:0 0 16px;">Bring this trial to your doctor to confirm whether it's right for you.</p>
+                    <div style="background:#14503f;color:#fff;border-radius:11px;padding:13px 16px;text-align:center;font-size:14px;font-weight:600;">View official trial page →</div>
+                    <div style="text-align:center;font-size:12.5px;color:#8a938c;font-family:'JetBrains Mono',monospace;margin-top:10px;">{{ tr.nct }}</div>
+                    <div style="border-top:1px solid #e8e1d2;margin-top:14px;padding-top:14px;">
+                      <div style="font-size:14px;font-weight:700;margin-bottom:6px;">Study contact</div>
+                      <div style="font-size:13.5px;color:#54605a;line-height:1.55;">{{ tr.contact }}<br>{{ tr.phone }}<br>{{ tr.email }}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+
+  <!-- controls -->
+  <div style="display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap;justify-content:center;">
+    <button onClick="{{ replay }}" style="display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#fff;border-radius:999px;padding:10px 18px;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>
+      Replay
+    </button>
+    <button onClick="{{ togglePlay }}" style="border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#fff;border-radius:999px;padding:10px 18px;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;">{{ playLabel }}</button>
+    <span style="font-size:12.5px;color:#5f8a75;font-family:'JetBrains Mono',monospace;">{{ phaseLabel }}</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  FILL_START=500; COMPUTE_START=3200; COMPUTE_END=24000; LOOP=27500;
+  SIM_MAX=62;
+
+  componentDidMount(){ this.clock=0; this.playing=true; this._last=performance.now(); this._tick(); }
+  componentWillUnmount(){ this.playing=false; cancelAnimationFrame(this._raf); }
+  _tick=()=>{ if(!this.playing) return; const n=performance.now(); this.clock+=n-this._last; this._last=n; if(this.clock>=this.LOOP) this.clock=0; this.forceUpdate(); this._raf=requestAnimationFrame(this._tick); };
+  replay(){ this.showResults=false; this.clock=0; this._last=performance.now(); if(!this.playing){ this.playing=true; this._tick(); } else this.forceUpdate(); }
+  togglePlay(){ this.playing=!this.playing; if(this.playing){ this._last=performance.now(); this._tick(); } else { cancelAnimationFrame(this._raf); this.forceUpdate(); } }
+  openResults(){ this.showResults=true; this.playing=false; cancelAnimationFrame(this._raf); this.forceUpdate(); }
+  back(){ this.showResults=false; this.playing=true; this._last=performance.now(); this._tick(); }
+  get trialResults(){ return [
+    {title:'GammaPod Registry and Quality of Life Nomogram', status:'Recruiting', loc:'Bel Air, Maryland, United States', why:"The trial matches the patient's condition (breast cancer).", ctxTitle:'GammaPod Registry and Quality of Life Study', ctx:'A prospective, single-arm registry summarizing patient-level adverse-event and tumor outcomes.', ctx2:'NCT03562273 · Breast Cancer · Female · Target enrollment: 160 · Start: Jan 3, 2019', nct:'NCT03562273', contact:'Elizabeth M. Nichols, M.D.', phone:'410-328-2324', email:'enichols1@umm.edu', conf:55},
+    {title:'Pre-operative Therapy in Breast Cancer', status:'Recruiting', loc:'Shanghai, China', why:"The trial matches the patient's condition (breast cancer).", ctxTitle:'Neoadjuvant therapy response study', ctx:'Evaluating pre-operative treatment response in HER2+ breast cancer patients.', ctx2:'NCT05621564 · Breast Cancer · Phase 2 · Recruiting', nct:'NCT05621564', contact:'Study Coordinator', phone:'+86 21 6417 5590', email:'trials@fudan.edu.cn', conf:55},
+    {title:'HER2-Targeted Therapy After Prior Chemotherapy', status:'Recruiting', loc:'San Francisco, California, United States', why:"Matches condition (breast cancer) and prior treatment (chemotherapy).", ctxTitle:'HER2 ADC maintenance trial', ctx:'Antibody-drug conjugate maintenance following first-line chemotherapy in metastatic HER2+ disease.', ctx2:'NCT05123456 · Metastatic Breast Cancer · Phase 3', nct:'NCT05123456', contact:'Oncology Research', phone:'415-555-0142', email:'research@ucsfhealth.org', conf:62}
+  ];}
+  clamp(x,a=0,b=1){ return Math.max(a,Math.min(b,x)); }
+
+  // worker count as a function of sim-seconds — the scale-to-zero curve
+  workers(s){
+    if(s<3.3) return 0;              // ingest: CPU/API, no GPU
+    if(s<4.7) return 8*(s-3.3)/1.4;  // burst: scale 0 -> 8
+    if(s<49) return 8;               // plateau while embedding + reranking
+    if(s<52) return 8*(1-(s-49)/3);  // burst done: scale 8 -> 0
+    return 0;                         // scaled to zero
+  }
+
+  renderVals(){
+    const T=this.clock||0;
+    const isResults = !!this.showResults;
+    const isForm = !isResults && T < this.COMPUTE_START;
+    const isCompute = !isResults && !(T < this.COMPUTE_START);
+
+    // ---- FORM fill ----
+    const cond="breast cancer";
+    let condDisplay=cond, condTyped='';
+    if(T>this.FILL_START){ const p=this.clamp((T-this.FILL_START)/1100); condTyped=cond.slice(0,Math.ceil(cond.length*p)); }
+    const condFilled = T>this.FILL_START+1100;
+    const restFilled = T>this.FILL_START+1500;
+    const pressed = T>this.COMPUTE_START-500 && T<this.COMPUTE_START;
+
+    // ---- COMPUTE sim clock ----
+    let sim=0;
+    if(isCompute){ sim = this.clamp((T-this.COMPUTE_START)/(this.COMPUTE_END-this.COMPUTE_START))*this.SIM_MAX; }
+    if(T>=this.COMPUTE_END) sim=this.SIM_MAX;
+    const w=this.workers(sim);
+    const active=Math.round(w);
+    this._wave=(this._wave||0)+0.08;
+
+    // pipeline stages
+    const stDef=[
+      {name:'Ingest', sub:'CPU · API', s0:0, s1:3.3, dot:'#60a5fa'},
+      {name:'Embed', sub:'GPU BURST', s0:3.3, s1:46, dot:'#3ee9a4'},
+      {name:'Rerank', sub:'GPU', s0:46, s1:51, dot:'#3ee9a4'},
+      {name:'Reason', sub:'CLAUDE', s0:51, s1:55, dot:'#c084fc'},
+      {name:'Done', sub:'', s0:55, s1:99, dot:'#3ee9a4'}
+    ];
+    const stages=stDef.map((d,i)=>{
+      const activeS = sim>=d.s0 && sim<d.s1;
+      const doneS = sim>=d.s1;
+      const glowC = d.dot;
+      return {
+        name:d.name, sub:d.sub||'\u00A0',
+        dot: (activeS||doneS)? d.dot : '#3a4a42',
+        nameColor: (activeS||doneS)? '#eaf3ee' : '#6b8a7c',
+        border: activeS? glowC : 'rgba(255,255,255,.08)',
+        bg: activeS? 'rgba(62,233,164,.07)' : 'rgba(255,255,255,.015)',
+        glow: activeS? '0 0 26px -6px '+glowC : 'none',
+        check: doneS? '\u2713' : '',
+        arrow: i<4? '\u2014' : ''
+      };
+    });
+
+    let statusLine='Starting…';
+    if(sim<3.3) statusLine='Querying ClinicalTrials.gov v2 REST API…';
+    else if(sim<46) statusLine='Embedding 1,200 trials on GPU…';
+    else if(sim<51) statusLine='Reranking top candidates on GPU…';
+    else if(sim<55) statusLine='Reasoning over shortlist · Claude…';
+    else statusLine='Complete — review the compute story below, then open your results.';
+
+    // worker bars
+    const bars=[];
+    for(let i=0;i<8;i++){
+      const on = i<active;
+      const jitter = on ? (74 + Math.sin(this._wave*3+i*0.9)*14 + (i%3)*6) : 3;
+      bars.push({ i, h:Math.round(this.clamp(jitter,3,118)), color: on? '#3ee9a4':'rgba(62,233,164,.15)', glow: on? '0 0 18px -4px rgba(62,233,164,.7)':'none' });
+    }
+    let workerNote='idle · scaled to zero';
+    if(sim>=3.3 && sim<4.7) workerNote='scaling up to absorb the embedding burst…';
+    else if(sim>=4.7 && sim<49) workerNote='8 workers embedding in parallel';
+    else if(sim>=49 && sim<52) workerNote='burst done — releasing GPU workers…';
+    else if(sim>=52) workerNote='▼ workers scaled to zero — you pay nothing while idle';
+
+    // over-time chart
+    const CW=320, top=12, bot=118;
+    const xOf=s=>s/this.SIM_MAX*CW;
+    const yOf=v=>bot-(v/8)*(bot-top);
+    const pts=[];
+    const step=this.SIM_MAX/90;
+    for(let s=0;s<=sim+0.001;s+=step) pts.push([xOf(s), yOf(this.workers(s))]);
+    if(pts.length===0) pts.push([0,yOf(0)]);
+    const last=pts[pts.length-1];
+    const linePath='M '+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L ');
+    const areaPath=linePath+' L '+last[0].toFixed(1)+','+bot+' L 0,'+bot+' Z';
+
+    // stats
+    const gpuCalls = sim>=3.3? 27 : 0;
+    const trials = Math.floor(this.clamp((sim-44)/10)*1200);
+    const vectors = Math.floor(this.clamp((sim-44)/10)*1251);
+    const gpuSec = this.clamp((sim-49)/8)*504.9;
+    const cost = this.clamp((sim-49)/8)*0.0606;
+    const done = sim>=55;
+    const stats=[
+      {label:'TRIALS PROCESSED', est:'', value:trials.toLocaleString(), color:'#3ee9a4', sub:'of 2,471 available'},
+      {label:'VECTORS COMPUTED', est:'', value:vectors.toLocaleString(), color:'#3ee9a4', sub:'embed + query + rerank'},
+      {label:'GPU CALLS', est:'', value:String(gpuCalls), color:'#c084fc', sub:'endpoint invocations'},
+      {label:'PEAK GPU WORKERS', est:'', value:'8', color:'#eaf3ee', sub:'parallel'},
+      {label:'GPU-SECONDS', est:'EST.', value:gpuSec.toFixed(1), color:'#eaf3ee', sub:'busy-time across fleet'},
+      {label:'RUN COST', est:'EST.', value:'$'+cost.toFixed(4), color:'#f0b429', sub:'this query'}
+    ];
+
+    // activity log
+    const logDef=[
+      [0.0,'#c7d6ce,',"Lifeline pipeline started · condition='breast cancer'"],
+      [0.0,'#9fc4b3',"\u2192 Querying ClinicalTrials.gov v2 REST API (filter: RECRUITING)"],
+      [3.3,'#3ee9a4',"\u2713 2,471 recruiting trials via live ClinicalTrials.gov \u2192 ingested 1,200"],
+      [3.3,'#9fc4b3',"\u2192 Embedding 1,200 trials · bge-base-en-v1.5 · 25 batches \u2192 RunPod RTX 4090"],
+      [46,'#3ee9a4',"\u2713 Embedded 1,200 · reranking shortlist (lifeline-rerank)"],
+      [51,'#9fc4b3',"\u2192 Reasoning over 24 candidates · Claude"],
+      [52,'#f0b429',"\u2713 GPU burst complete · workers scaled 8 \u2192 0"],
+      [55,'#3ee9a4',"\u2713 Done · 6 trials shortlisted in 55s · run cost $0.0606"]
+    ];
+    const logs=logDef.filter(l=>sim>=l[0]).map(l=>({t:l[0].toFixed(1)+'s', color:l[1], text:l[2]}));
+
+    const embedId = done? 'lifeline-embed · 5fucn5wwhv0e0d' : 'lifeline-embed';
+    const rerankId = done? 'lifeline-rerank · ownywjzmaay4yy' : 'lifeline-rerank';
+    const dataSources=[];
+    if(sim>=0.5) dataSources.push({c:'#8fd6ff', t: sim<3.3?'ClinicalTrials.gov v2 · connecting…':'ClinicalTrials.gov v2 · 1,200 via live ClinicalTrials.gov'});
+    if(sim>=46) dataSources.push({c:'#8fd6ff', t:'Bright Data SERP · 2 via web search'});
+    if(sim>=51) dataSources.push({c:'#c084fc', t:'Claude · claude-sonnet-4-6'});
+    const trials3 = this.trialResults.map(t=>({...t, confPct:t.conf+'%'}));
+
+    return {
+      liveLabel: isForm? 'READY' : (done? 'DONE':'ON GPU'),
+      isForm, isCompute, isResults,
+      openResults:()=>this.openResults(), back:()=>this.back(),
+      matched:15, showCta:done, embedId, rerankId, gpuName:'NVIDIA RTX 4090', dataSources, trials:trials3,
+      // form
+      condDisplay: T>this.FILL_START? condTyped : 'e.g. breast cancer',
+      condColor: T>this.FILL_START? '#1f2a24' : '#9aa39d',
+      condBorder: (T>this.FILL_START && !condFilled)? '#2f7f5c' : '#e2dccd',
+      chipBorder: condFilled? '#2f7f5c':'#e2dccd', chipBg: condFilled? '#e7f0ea':'transparent', chipColor: condFilled? '#1f5f45':'#6b756f',
+      ex0border: condFilled? '#3a8f68':'#e8e1d2', ex0glow: condFilled? '0 0 0 3px rgba(58,143,104,.15)':'none',
+      ageDisplay: restFilled? '54':'e.g. 54',
+      sexDisplay: restFilled? 'Female':'Prefer not to say',
+      locDisplay: restFilled? 'San Jose, California':'e.g. San Jose, California',
+      fieldColor: restFilled? '#1f2a24':'#9aa39d',
+      treatments: restFilled? ['Chemotherapy','Trastuzumab']:[],
+      ctaLabel: pressed? 'Searching…':'Find my trials  →',
+      ctaBg:'#14503f', ctaTransform: pressed?'scale(0.99)':'scale(1)', ctaShadow: pressed? '0 0 0 4px rgba(20,80,63,.3)':'0 12px 30px -14px rgba(20,80,63,.7)',
+      // compute
+      elapsed: sim.toFixed(1)+'s',
+      stages, statusLine,
+      gpuCalls: String(gpuCalls),
+      vectorsField: done? '768-dim' : '\u2014',
+      dataSrc: sim<3.3? 'connecting…' : (sim<46?'ClinicalTrials.gov · live':'ingested 1,200'),
+      activeCount: active, bars, workerNote,
+      linePath, areaPath, dotX:last[0].toFixed(1), dotY:last[1].toFixed(1),
+      stats, logs, logCount: logs.length,
+      costDisplay: '$'+cost.toFixed(4),
+      utilPct: Math.round((w/8)*100)+'%',
+      verdict: done? 'RunPod Flash · $0.06, not $17/day' : (sim>3.3? 'computing…':'—'),
+      playLabel: this.playing?'Pause':'Play',
+      phaseLabel: isForm? 'input':(done?'complete':'gpu burst'),
+      replay:()=>this.replay(), togglePlay:()=>this.togglePlay()
+    };
+  }
+}
+</script>
+</body>
+</html>

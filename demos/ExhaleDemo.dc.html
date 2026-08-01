@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;background:#1a1917;-webkit-font-smoothing:antialiased;}
+  @keyframes ex-pulse{0%,100%{opacity:.5;transform:scale(1);}50%{opacity:1;transform:scale(1.15);}}
+  @keyframes ex-ring{0%{transform:scale(.6);opacity:.7;}100%{transform:scale(2.2);opacity:0;}}
+  @keyframes ex-in{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+  @keyframes ex-spin{to{transform:rotate(360deg);}}
+</style>
+</helmet>
+<div style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;width:100%;display:flex;flex-direction:column;align-items:center;padding:22px 14px 30px;background:radial-gradient(120% 90% at 50% -10%, #2a2724 0%, #1a1917 60%);color:#fff;">
+
+  <div style="width:min(1000px,100%);border:1px solid rgba(255,255,255,.09);border-radius:16px;overflow:hidden;box-shadow:0 40px 120px -34px rgba(201,133,43,.3),0 20px 60px -20px rgba(0,0,0,.6);">
+
+    <!-- title bar -->
+    <div style="display:flex;align-items:center;gap:8px;padding:11px 15px;background:#211f1c;border-bottom:1px solid rgba(255,255,255,.06);">
+      <span style="width:11px;height:11px;border-radius:50%;background:#ff5f57;"></span>
+      <span style="width:11px;height:11px;border-radius:50%;background:#febc2e;"></span>
+      <span style="width:11px;height:11px;border-radius:50%;background:#28c840;"></span>
+      <div style="flex:1;text-align:center;font-size:12.5px;color:#8a857b;font-family:ui-monospace,Menlo,monospace;">exhale · voice concierge</div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:#d9922f;font-weight:700;letter-spacing:.06em;">
+        <span style="width:7px;height:7px;border-radius:50%;background:#d9922f;display:inline-block;animation:ex-pulse 1.4s infinite;"></span>{{ liveLabel }}
+      </div>
+    </div>
+
+    <!-- split -->
+    <div style="display:flex;flex-wrap:wrap;min-height:600px;">
+
+      <!-- LEFT panel -->
+      <div style="flex:1 1 360px;background:linear-gradient(158deg,#9098a6 0%,#6b7280 45%,#565d6a 100%);display:flex;flex-direction:column;justify-content:space-between;padding:34px 34px 38px;position:relative;overflow:hidden;">
+        <div style="display:flex;align-items:center;gap:11px;">
+          <span style="width:16px;height:16px;border-radius:50%;background:#d9922f;display:inline-block;box-shadow:0 0 0 4px rgba(217,146,47,.25);"></span>
+          <span style="font-family:'Newsreader',serif;font-size:30px;font-weight:600;letter-spacing:-.01em;color:#fff;">Exhale</span>
+        </div>
+
+        <!-- form-phase tagline -->
+        <sc-if value="{{ isForm }}" hint-placeholder-val="{{ true }}">
+          <div>
+            <div style="font-family:'Newsreader',serif;font-size:clamp(30px,3.6vw,46px);line-height:1.08;color:#fff;font-weight:500;">The call you've been dreading?<br>Consider it handled.</div>
+            <p style="font-size:15px;line-height:1.6;color:rgba(255,255,255,.82);margin:18px 0 0;max-width:340px;">Tell us what's weighing on you. We read the paperwork, make the call, and navigate the menus — so you can breathe.</p>
+          </div>
+        </sc-if>
+
+        <!-- call-phase console -->
+        <sc-if value="{{ isLive }}" hint-placeholder-val="{{ false }}">
+          <div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;">
+              <span style="position:relative;width:12px;height:12px;">
+                <span style="position:absolute;inset:0;border-radius:50%;background:#4ade80;"></span>
+                <span style="position:absolute;inset:0;border-radius:50%;background:#4ade80;animation:ex-ring 1.6s ease-out infinite;"></span>
+              </span>
+              <span style="font-size:14px;font-weight:600;color:#fff;">{{ callStatus }}</span>
+              <span style="margin-left:auto;font-family:ui-monospace,Menlo,monospace;font-size:14px;color:rgba(255,255,255,.85);">{{ callTime }}</span>
+            </div>
+
+            <div style="font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:{{ speakerColor }};font-weight:700;margin-bottom:14px;height:16px;">{{ speakerLabel }}</div>
+
+            <!-- waveform -->
+            <div style="display:flex;align-items:center;gap:3px;height:48px;color:{{ barColor }};">
+              <sc-for list="{{ bars }}" as="bar" hint-placeholder-count="28">
+                <span style="flex:1;background:currentColor;border-radius:2px;height:{{ bar }}px;min-height:3px;transition:height .07s linear;opacity:.9;"></span>
+              </sc-for>
+            </div>
+
+            <div style="margin-top:26px;padding:16px 18px;border-radius:12px;background:rgba(255,255,255,.12);backdrop-filter:blur(6px);">
+              <div style="font-size:12px;color:rgba(255,255,255,.7);margin-bottom:4px;">Handling on behalf of</div>
+              <div style="font-size:16px;font-weight:600;color:#fff;">Sulaxmi Raskar · Walmart return</div>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+
+      <!-- RIGHT panel -->
+      <div style="flex:1 1 420px;background:#f7f3ec;color:#2a2823;padding:38px 40px;">
+
+        <!-- FORM -->
+        <sc-if value="{{ isForm }}" hint-placeholder-val="{{ true }}">
+          <div>
+            <div style="font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:#c9852b;font-weight:700;margin-bottom:12px;">Let it go</div>
+            <h2 style="font-family:'Newsreader',serif;font-size:clamp(28px,3.4vw,40px);font-weight:600;letter-spacing:-.01em;margin:0 0 10px;">What can we take off your plate?</h2>
+            <p style="font-size:15px;line-height:1.55;color:#7c766a;margin:0 0 26px;max-width:520px;">A bill to dispute, a charge to reverse, an order to return. Describe it and we'll handle the call.</p>
+
+            <div style="font-size:13.5px;font-weight:600;margin-bottom:8px;">The situation</div>
+            <div style="min-height:92px;border:1px solid #e0d8c9;border-radius:10px;background:#fff;padding:13px 15px;font-size:14.5px;line-height:1.5;color:{{ situationColor }};margin-bottom:20px;">{{ situationDisplay }}</div>
+
+            <div style="font-size:13.5px;font-weight:600;margin-bottom:8px;">Read automatically from your bill <span style="color:#a49d8e;font-weight:400;">(leave blank — fill only to override)</span></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px;">
+              <div style="border:1px solid #e0d8c9;border-radius:9px;background:#fff;padding:11px 13px;font-size:13.5px;color:{{ autoColor }};">{{ nameAuto }}</div>
+              <div style="border:1px solid #e0d8c9;border-radius:9px;background:#fff;padding:11px 13px;font-size:13.5px;color:{{ autoColor }};">{{ claimAuto }}</div>
+              <div style="border:1px solid #e0d8c9;border-radius:9px;background:#fff;padding:11px 13px;font-size:13.5px;color:{{ autoColor }};">{{ acctAuto }}</div>
+            </div>
+
+            <div style="font-size:13.5px;font-weight:600;margin-bottom:8px;">Number to call</div>
+            <div style="border:1px solid #e0d8c9;border-radius:10px;background:#fff;padding:12px 15px;font-size:14.5px;color:{{ numberColor }};margin-bottom:24px;">{{ numberDisplay }}</div>
+
+            <div onClick="{{ makeCall }}" style="border-radius:12px;background:linear-gradient(180deg,#d9922f,#bd7a1e);color:#fff;padding:16px;text-align:center;font-size:16px;font-weight:700;cursor:pointer;transform:{{ btnTransform }};box-shadow:{{ btnShadow }};transition:transform .12s ease;">{{ ctaLabel }}</div>
+          </div>
+        </sc-if>
+
+        <!-- TRANSCRIPT -->
+        <sc-if value="{{ isLive }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;height:100%;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+              <div style="font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:#c9852b;font-weight:700;">Live transcript</div>
+              <div style="font-size:12.5px;color:#a49d8e;">{{ hearNote }}</div>
+            </div>
+            <div ref="{{ feedRef }}" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding-right:4px;max-height:470px;">
+              <sc-for list="{{ transcript }}" as="t" hint-placeholder-count="3">
+                <div style="display:flex;justify-content:{{ t.justify }};animation:ex-in .3s ease both;">
+                  <div style="max-width:82%;">
+                    <div style="font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:{{ t.labelColor }};margin-bottom:5px;text-align:{{ t.textAlign }};">{{ t.label }}</div>
+                    <div style="border:{{ t.border }};background:{{ t.bg }};color:{{ t.color }};border-radius:14px;padding:11px 15px;font-size:14.5px;line-height:1.5;">{{ t.text }}</div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- DONE summary -->
+        <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;justify-content:center;height:100%;animation:ex-in .5s ease both;">
+            <div style="width:52px;height:52px;border-radius:50%;background:#e6f4ea;display:flex;align-items:center;justify-content:center;margin-bottom:22px;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#22a35a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>
+            </div>
+            <h2 style="font-family:'Newsreader',serif;font-size:38px;font-weight:600;margin:0 0 8px;">Handled.</h2>
+            <p style="font-size:15px;color:#7c766a;margin:0 0 26px;">Exhale finished the call. Here's what happened.</p>
+            <div style="border:1px solid #e0d8c9;border-radius:14px;background:#fff;overflow:hidden;">
+              <div style="display:flex;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #efe8db;"><span style="color:#7c766a;font-size:14px;">Outcome</span><span style="font-weight:600;font-size:14px;">Return authorized</span></div>
+              <div style="display:flex;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #efe8db;"><span style="color:#7c766a;font-size:14px;">Refund</span><span style="font-weight:600;font-size:14px;">$49.98 → original card</span></div>
+              <div style="display:flex;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #efe8db;"><span style="color:#7c766a;font-size:14px;">Confirmation</span><span style="font-weight:600;font-size:14px;font-family:ui-monospace,Menlo,monospace;">R-82461</span></div>
+              <div style="display:flex;justify-content:space-between;padding:14px 18px;"><span style="color:#7c766a;font-size:14px;">Return label</span><span style="font-weight:600;font-size:14px;">Emailed · prepaid</span></div>
+            </div>
+            <div style="font-size:14px;color:#7c766a;margin-top:20px;">Call length {{ callTime }} · You did nothing.</div>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+
+  <!-- controls -->
+  <div style="display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap;justify-content:center;">
+    <button onClick="{{ replay }}" style="display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#fff;border-radius:999px;padding:10px 18px;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>
+      {{ replayLabel }}
+    </button>
+    <button onClick="{{ toggleMute }}" style="display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#fff;border-radius:999px;padding:10px 18px;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;">{{ soundLabel }}</button>
+    <span style="font-size:12.5px;color:#8a857b;">{{ hint }}</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:820}}">
+class Component extends DCLogic {
+  get steps(){
+    return [
+      {kind:'ring', text:'Calling Walmart Customer Care · +1 800-925-6278'},
+      {kind:'speak', who:'ivr', label:'Walmart menu', text:'Thank you for calling Walmart. For orders and returns, press 2.', say:'Thank you for calling Walmart. For orders and returns, press two.'},
+      {kind:'dtmf', who:'exhale', text:'Pressed 2 — Returns'},
+      {kind:'speak', who:'ivr', label:'Walmart menu', text:'Connecting you to a returns specialist. Please hold.', say:'Connecting you to a returns specialist. Please hold.'},
+      {kind:'speak', who:'agent', label:'Marcus · Walmart', text:'Thanks for holding, this is Marcus in returns. How can I help?', say:'Thanks for holding, this is Marcus in returns. How can I help you today?'},
+      {kind:'speak', who:'exhale', label:'Exhale · for you', text:"Hi Marcus. I'm calling on behalf of Sulaxmi Raskar to return an order — a blender, order number W-M-4471902, that arrived cracked. We'd like a full refund.", say:"Hi Marcus. I'm calling on behalf of Sulaxmi Raskar to return an order. A blender. Order number W M 4 4 7 1 9 0 2. It arrived cracked, and we would like a full refund."},
+      {kind:'speak', who:'agent', label:'Marcus · Walmart', text:"I'm sorry it arrived damaged. Let me pull that up… okay, the 5-speed blender, $49.98. Did the glass jar crack?", say:"I'm sorry it arrived damaged. Let me pull that up. Okay, the five speed blender, forty nine ninety eight. Did the glass jar crack?"},
+      {kind:'speak', who:'exhale', label:'Exhale · for you', text:'Yes — the jar shattered in the box. The item is unused.', say:'Yes. The jar shattered in the box. The item is completely unused.'},
+      {kind:'speak', who:'agent', label:'Marcus · Walmart', text:"No problem. I'll authorize a full refund and email a prepaid return label. You'll see $49.98 back on your original card in 3 to 5 business days.", say:"No problem at all. I'll authorize a full refund and email a prepaid return label. You'll see forty nine ninety eight back on your original card in three to five business days."},
+      {kind:'speak', who:'exhale', label:'Exhale · for you', text:'Perfect. Please send the confirmation to the email on file.', say:'Perfect. Please send the confirmation to the email on file.'},
+      {kind:'speak', who:'agent', label:'Marcus · Walmart', text:'Done. Your return confirmation is R-82461. Anything else?', say:'Done. Your return confirmation is R, 8, 2, 4, 6, 1. Anything else?'},
+      {kind:'speak', who:'exhale', label:'Exhale · for you', text:"That's everything. Thank you, Marcus.", say:"That's everything. Thank you so much, Marcus."},
+      {kind:'speak', who:'agent', label:'Marcus · Walmart', text:'Happy to help — have a great day.', say:'Happy to help. Have a great day.'}
+    ];
+  }
+
+  componentDidMount(){
+    this.phase='idle'; this.transcript=[]; this.speaking=null;
+    this.situationText=''; this.numberText=''; this.autoFilled=false;
+    this.muted=false; this.buttonPressed=false; this.callSec=0; this.wavePhase=0; this._tok=0;
+    this._voices=[];
+    const load=()=>{ try{ this._voices=window.speechSynthesis.getVoices()||[]; }catch(e){} };
+    if(window.speechSynthesis){ load(); window.speechSynthesis.onvoiceschanged=load; }
+  }
+  componentWillUnmount(){ this.stopAll(); }
+  componentDidUpdate(){ if(this._feed) this._feed.scrollTop=this._feed.scrollHeight; }
+
+  pickVoice(kind){
+    const all=this._voices||[];
+    const en=all.filter(v=>/^en(-|_|$)/i.test(v.lang||''));
+    const pool=en.length?en:all;
+    const find=(names)=>pool.find(v=>names.some(n=>(v.name||'').toLowerCase().includes(n)));
+    if(kind==='exhale') return find(['samantha','aria','jenny','zira','google us english','karen','female'])||pool[0];
+    if(kind==='agent') return find(['daniel','alex','guy','david','google uk english male','fred','male'])||pool[1]||pool[0];
+    return find(['google','microsoft','moira','tessa'])||pool[0];
+  }
+  voiceParams(kind){
+    if(kind==='exhale') return {pitch:1.08, rate:1.0};
+    if(kind==='agent') return {pitch:0.9, rate:1.04};
+    return {pitch:0.72, rate:0.98};
+  }
+
+  makeCall(){ this.replay(); }
+  play(){
+    if(window.speechSynthesis){ try{ window.speechSynthesis.cancel(); window.speechSynthesis.resume(); }catch(e){} }
+    this.phase='filling'; this.transcript=[]; this.speaking=null;
+    this.situationText=''; this.numberText=''; this.autoFilled=false; this.callSec=0;
+    this.forceUpdate(); this.fill();
+  }
+  replay(){ this.stopAll(); this.play(); }
+
+  fill(){
+    const target="My Walmart order arrived broken — a blender, order #W-M-4471902. I want to return it for a full refund.";
+    let i=0;
+    clearInterval(this._fillInt);
+    this._fillInt=setInterval(()=>{
+      i++; this.situationText=target.slice(0,i);
+      if(i>=target.length){
+        clearInterval(this._fillInt);
+        this.numberText='+1 800-925-6278'; this.autoFilled=true; this.buttonPressed=true; this.forceUpdate();
+        setTimeout(()=>{ this.buttonPressed=false; this.startCall(); }, 720);
+      }
+      this.forceUpdate();
+    }, 24);
+  }
+
+  startCall(){ this.phase='calling'; this._callStart=performance.now(); this.callSec=0; this.transcript=[]; this._tok=0; this._anim(); this.runStep(0); }
+
+  _anim=()=>{ if(this.phase!=='calling') return; this.wavePhase+=0.05; this.callSec=(performance.now()-this._callStart)/1000; this.forceUpdate(); this._raf=requestAnimationFrame(this._anim); };
+
+  runStep(i){
+    if(i>=this.steps.length) return this.finish();
+    const s=this.steps[i];
+    this.transcript=this.steps.slice(0,i+1);
+    if(s.kind==='ring'){ this.speaking=null; this.forceUpdate(); this._to=setTimeout(()=>this.runStep(i+1),1900); return; }
+    if(s.kind==='dtmf'){ this.speaking=null; this.beep(); this.forceUpdate(); this._to=setTimeout(()=>this.runStep(i+1),780); return; }
+    this.speaking=s.who; this.forceUpdate();
+    const tok=++this._tok;
+    const advance=()=>{ if(tok!==this._tok) return; this._tok++; clearTimeout(this._fallback); this.speaking=null; this.forceUpdate(); this._to=setTimeout(()=>this.runStep(i+1),340); };
+    const words=(s.say||s.text).split(/\s+/).length;
+    const estMs=Math.max(1700, words*360);
+    if(this.muted || !window.speechSynthesis){ this._to=setTimeout(advance, estMs); return; }
+    try{
+      const u=new SpeechSynthesisUtterance(s.say||s.text);
+      const v=this.pickVoice(s.who); if(v) u.voice=v;
+      const p=this.voiceParams(s.who); u.pitch=p.pitch; u.rate=p.rate;
+      u.onend=advance; u.onerror=advance;
+      window.speechSynthesis.resume();
+      window.speechSynthesis.speak(u);
+      this._fallback=setTimeout(advance, estMs+3000);
+    }catch(e){ this._to=setTimeout(advance, estMs); }
+  }
+
+  finish(){ this.phase='done'; this.speaking=null; cancelAnimationFrame(this._raf); this.forceUpdate(); }
+
+  stopAll(){ clearInterval(this._fillInt); clearTimeout(this._to); clearTimeout(this._fallback); cancelAnimationFrame(this._raf); this._tok=(this._tok||0)+1; if(window.speechSynthesis){ try{ window.speechSynthesis.cancel(); }catch(e){} } }
+  toggleMute(){ this.muted=!this.muted; if(this.muted && window.speechSynthesis){ try{ window.speechSynthesis.cancel(); }catch(e){} } this.forceUpdate(); }
+  beep(){ try{ const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return; this._ac=this._ac||new AC(); if(this._ac.state==='suspended') this._ac.resume(); const g=this._ac.createGain(); g.gain.value=0.06; g.connect(this._ac.destination); [1209,770].forEach(f=>{ const o=this._ac.createOscillator(); o.frequency.value=f; o.connect(g); o.start(); setTimeout(()=>o.stop(),140); }); }catch(e){} }
+
+  feedRef=(el)=>{ this._feed=el; };
+
+  renderVals(){
+    const phase=this.phase||'idle';
+    const isForm = phase==='idle'||phase==='filling';
+    const isLive = phase==='calling';
+    const isDone = phase==='done';
+
+    const mm=Math.floor((this.callSec||0)/60), ss=Math.floor((this.callSec||0)%60);
+    const callTime = mm+':'+String(ss).padStart(2,'0');
+
+    // waveform
+    const bars=[];
+    for(let i=0;i<30;i++){
+      if(this.speaking){ const a=6+Math.abs(Math.sin(this.wavePhase*4+i*0.55))*22+Math.abs(Math.sin(this.wavePhase*9+i*1.3))*9; bars.push(Math.round(Math.min(44,a))); }
+      else bars.push(4+Math.round(Math.abs(Math.sin(i*0.6))*3));
+    }
+    const speakerMap={exhale:'Exhale is speaking', agent:'Walmart agent speaking', ivr:'Automated menu'};
+    const speakerLabel = this.speaking ? speakerMap[this.speaking] : (isLive ? 'Listening…' : '\u00A0');
+    const exhaleSpeaking = this.speaking==='exhale';
+    const speakerColor = exhaleSpeaking ? '#f0c88a' : '#dfe3ea';
+    const barColor = exhaleSpeaking ? '#e8b45f' : '#cfd4dc';
+
+    const transcript=(this.transcript||[]).map(s=>{
+      if(s.kind==='ring') return {justify:'center', textAlign:'center', label:'Dialing', labelColor:'#a49d8e', text:s.text, bg:'#efe8db', color:'#7c766a', border:'1px solid #e4dccd'};
+      if(s.kind==='dtmf') return {justify:'center', textAlign:'center', label:'Keypad', labelColor:'#c9852b', text:'⌨  '+s.text, bg:'#f3e6cf', color:'#8a6a1e', border:'1px solid #e6d3ac'};
+      if(s.who==='exhale') return {justify:'flex-end', textAlign:'right', label:s.label, labelColor:'#c9852b', text:s.text, bg:'linear-gradient(180deg,#dd9733,#c47f1f)', color:'#fff', border:'none'};
+      if(s.who==='ivr') return {justify:'flex-start', textAlign:'left', label:s.label, labelColor:'#a49d8e', text:s.text, bg:'#efe8db', color:'#5f5a50', border:'1px solid #e4dccd'};
+      return {justify:'flex-start', textAlign:'left', label:s.label, labelColor:'#8a857b', text:s.text, bg:'#fff', color:'#2a2823', border:'1px solid #e4dccd'};
+    });
+
+    return {
+      liveLabel: isLive ? 'ON CALL' : (isDone ? 'DONE' : 'READY'),
+      isForm, isLive, isDone,
+      callStatus: isLive ? 'On call with Walmart' : 'Call complete',
+      callTime,
+      speakerLabel, speakerColor, barColor, bars,
+      transcript,
+      hearNote: this.muted ? 'muted' : '🔊 real voice',
+      situationDisplay: this.situationText || "e.g. I was charged $340 for a doctor visit my insurance was supposed to cover. I want it disputed.",
+      situationColor: this.situationText ? '#2a2823' : '#a9a396',
+      nameAuto: this.autoFilled ? 'Sulaxmi Raskar' : 'Name (auto)',
+      claimAuto: this.autoFilled ? 'WM-4471902' : 'Claim # (auto)',
+      acctAuto: this.autoFilled ? '••• 8842' : 'Account # (auto)',
+      autoColor: this.autoFilled ? '#2a2823' : '#a9a396',
+      numberDisplay: this.numberText || '+1 415 555 1234  (blank = demo number)',
+      numberColor: this.numberText ? '#2a2823' : '#a9a396',
+      btnTransform: this.buttonPressed ? 'scale(0.98)' : 'scale(1)',
+      btnShadow: this.buttonPressed ? '0 0 0 4px rgba(217,146,47,.3)' : '0 12px 30px -12px rgba(189,122,30,.7)',
+      ctaLabel: phase==='filling' ? 'Calling…' : 'Make the call',
+      makeCall: ()=>this.makeCall(),
+      replay: ()=>this.replay(),
+      replayLabel: isForm ? 'Play the call' : 'Replay',
+      toggleMute: ()=>this.toggleMute(),
+      soundLabel: this.muted ? 'Sound: off' : 'Sound: on',
+      hint: 'Real browser voice — click “Make the call” to hear it.',
+      feedRef: this.feedRef
+    };
+  }
+}
+</script>
+</body>
+</html>

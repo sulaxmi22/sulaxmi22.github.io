@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;background:#0b0b0e;-webkit-font-smoothing:antialiased;}
+  @keyframes fx-spin{to{transform:rotate(360deg);}}
+  @keyframes fx-blink{0%,100%{opacity:1;}50%{opacity:0;}}
+  @keyframes fx-noise{0%{background-position:0 0;}100%{background-position:120px 90px;}}
+  @keyframes fx-pulse{0%,100%{opacity:.55;}50%{opacity:1;}}
+  @keyframes fx-scan{0%{transform:translateY(-100%);}100%{transform:translateY(2200%);}}
+</style>
+</helmet>
+<div style="font-family:'SF Pro Display',system-ui,-apple-system,'Segoe UI',sans-serif;width:100%;display:flex;flex-direction:column;align-items:center;padding:22px 14px 30px;background:radial-gradient(120% 90% at 50% -10%, #171423 0%, #0b0b0e 60%);color:#fff;">
+
+  <!-- window frame -->
+  <div style="width:min(980px,100%);border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden;box-shadow:0 40px 120px -30px rgba(124,92,255,.35),0 20px 60px -20px rgba(0,0,0,.6);background:#0a090e;">
+
+    <!-- title bar -->
+    <div style="display:flex;align-items:center;gap:8px;padding:11px 15px;background:#141319;border-bottom:1px solid rgba(255,255,255,.06);">
+      <span style="width:11px;height:11px;border-radius:50%;background:#ff5f57;display:inline-block;"></span>
+      <span style="width:11px;height:11px;border-radius:50%;background:#febc2e;display:inline-block;"></span>
+      <span style="width:11px;height:11px;border-radius:50%;background:#28c840;display:inline-block;"></span>
+      <div style="flex:1;text-align:center;font-size:12.5px;color:#6f6d7d;font-family:ui-monospace,Menlo,monospace;">flux-studio · runpod serverless</div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:#8b5cf6;font-weight:600;letter-spacing:.06em;">
+        <span style="width:7px;height:7px;border-radius:50%;background:#8b5cf6;display:inline-block;animation:fx-pulse 1.4s infinite;"></span>LIVE
+      </div>
+    </div>
+
+    <!-- app body -->
+    <div style="padding:26px 28px 30px;background:#0a090e;">
+      <!-- app header -->
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:40px;height:40px;border-radius:11px;background:linear-gradient(150deg,#8b5cf6,#6d3aff);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px -6px rgba(124,92,255,.7);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+          </div>
+          <div style="font-size:18px;font-weight:700;letter-spacing:-.01em;">FLUX.1-dev Studio</div>
+        </div>
+        <a href="https://github.com/sulaxmi22/runpod-flux1-dev-serverless" target="_blank" style="color:#8a8896;text-decoration:none;font-size:14px;">GitHub</a>
+      </div>
+
+      <div style="font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin-bottom:10px;">Runpod Serverless Playground</div>
+      <p style="font-size:14.5px;color:#8a8896;line-height:1.55;margin:0 0 26px;max-width:640px;">Generate high-resolution images with <span style="color:#a78bfa;font-weight:600;">FLUX.1-dev</span> on Runpod serverless GPU workers. Tune parameters, watch the live console log, and view the result.</p>
+
+      <!-- two columns -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;">
+
+        <!-- CONFIG -->
+        <div style="border:1px solid rgba(255,255,255,.07);border-radius:14px;background:#100e16;padding:20px;">
+          <div style="display:flex;align-items:center;gap:9px;font-size:16px;font-weight:700;margin-bottom:18px;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4"></path><circle cx="16" cy="6" r="2" fill="#100e16"></circle><circle cx="8" cy="12" r="2" fill="#100e16"></circle><circle cx="14" cy="18" r="2" fill="#100e16"></circle></svg>
+            Configuration
+          </div>
+
+          <div style="font-size:12.5px;color:#8a8896;margin-bottom:7px;">Prompt</div>
+          <div style="min-height:96px;border:1px solid {{ promptBorder }};border-radius:9px;background:#0a0910;padding:11px 13px;font-size:13.5px;line-height:1.5;color:#d7d5e0;margin-bottom:16px;position:relative;overflow:hidden;">{{ typed }}<span style="display:inline-block;width:2px;height:15px;background:#8b5cf6;vertical-align:-2px;margin-left:1px;opacity:{{ cursorOp }};"></span></div>
+
+          <div style="font-size:12.5px;color:#8a8896;margin-bottom:7px;">Negative Prompt</div>
+          <div style="border:1px solid rgba(255,255,255,.07);border-radius:9px;background:#0a0910;padding:11px 13px;font-size:13.5px;color:#8f8d9b;margin-bottom:16px;">blurry, low quality</div>
+
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:16px;">
+            <div><div style="font-size:12px;color:#8a8896;margin-bottom:6px;">Width</div><div style="border:1px solid rgba(255,255,255,.07);border-radius:8px;background:#0a0910;padding:9px 11px;font-size:13.5px;">1024</div></div>
+            <div><div style="font-size:12px;color:#8a8896;margin-bottom:6px;">Height</div><div style="border:1px solid rgba(255,255,255,.07);border-radius:8px;background:#0a0910;padding:9px 11px;font-size:13.5px;">1024</div></div>
+            <div><div style="font-size:12px;color:#8a8896;margin-bottom:6px;">Steps</div><div style="border:1px solid rgba(255,255,255,.07);border-radius:8px;background:#0a0910;padding:9px 11px;font-size:13.5px;">28</div></div>
+            <div><div style="font-size:12px;color:#8a8896;margin-bottom:6px;">Guidance</div><div style="border:1px solid rgba(255,255,255,.07);border-radius:8px;background:#0a0910;padding:9px 11px;font-size:13.5px;">3.5</div></div>
+          </div>
+
+          <div style="font-size:12px;color:#8a8896;margin-bottom:6px;">Seed</div>
+          <div style="border:1px solid rgba(255,255,255,.07);border-radius:8px;background:#0a0910;padding:9px 11px;font-size:13.5px;margin-bottom:18px;">-1</div>
+
+          <div style="border-radius:11px;background:linear-gradient(180deg,#8b5cf6,#6d3aff);padding:14px;text-align:center;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:9px;transform:{{ btnTransform }};box-shadow:{{ btnShadow }};transition:transform .12s ease;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="#fff"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"></path></svg>
+            Generate Image
+          </div>
+        </div>
+
+        <!-- PREVIEW -->
+        <div style="border:1px solid rgba(255,255,255,.07);border-radius:14px;background:#100e16;padding:20px;">
+          <div style="display:flex;align-items:center;gap:9px;font-size:16px;font-weight:700;margin-bottom:16px;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.6"></circle><path d="M21 15l-5-5L5 21"></path></svg>
+            Preview
+          </div>
+
+          <div style="font-size:13.5px;font-weight:600;color:{{ statusColor }};margin-bottom:11px;height:18px;">{{ statusText }}</div>
+
+          <!-- console -->
+          <div style="border-radius:9px;background:#050409;border:1px solid rgba(255,255,255,.05);padding:12px 13px;height:150px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.55;margin-bottom:16px;">
+            <sc-for list="{{ lines }}" as="l" hint-placeholder-count="4">
+              <div style="color:{{ l.color }};">{{ l.text }}</div>
+            </sc-for>
+          </div>
+
+          <!-- image area -->
+          <div style="position:relative;width:100%;aspect-ratio:560/404;border-radius:10px;overflow:hidden;background:#0a0910;border:1px solid rgba(255,255,255,.06);">
+            <img src="assets/flux-result.png" alt="Generated portrait" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:{{ imgFilter }};opacity:{{ imgOpacity }};transform:{{ imgTransform }};" />
+            <!-- diffusion noise -->
+            <div style="position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(0deg,rgba(139,92,246,.10) 0,rgba(139,92,246,.10) 1px,transparent 1px,transparent 3px),repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0,rgba(255,255,255,.06) 1px,transparent 1px,transparent 3px);opacity:{{ noiseOpacity }};animation:fx-noise 1.4s linear infinite;mix-blend-mode:screen;"></div>
+
+            <sc-if value="{{ isIdle }}" hint-placeholder-val="{{ true }}">
+              <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#57556a;">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#57556a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.6"></circle><path d="M21 15l-5-5L5 21"></path></svg>
+                <span style="font-size:13px;">Your generated image will appear here</span>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ isGenerating }}" hint-placeholder-val="{{ false }}">
+              <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;">
+                <div style="width:34px;height:34px;border:3px solid rgba(139,92,246,.25);border-top-color:#8b5cf6;border-radius:50%;animation:fx-spin .8s linear infinite;"></div>
+                <div style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#a78bfa;">{{ stepText }}</div>
+                <div style="width:62%;height:5px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;">
+                  <div style="height:100%;border-radius:4px;background:linear-gradient(90deg,#8b5cf6,#c4b5fd);width:{{ progressPct }};"></div>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- loop progress -->
+    <div style="height:3px;background:rgba(255,255,255,.05);"><div style="height:100%;background:linear-gradient(90deg,#8b5cf6,#6d3aff);width:{{ loopPct }};"></div></div>
+  </div>
+
+  <!-- controls -->
+  <div style="display:flex;align-items:center;gap:10px;margin-top:16px;">
+    <button onClick="{{ replay }}" style="display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#fff;border-radius:999px;padding:9px 17px;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>
+      Replay
+    </button>
+    <button onClick="{{ togglePlay }}" style="display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#fff;border-radius:999px;padding:9px 17px;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;">{{ playLabel }}</button>
+    <span style="font-size:12.5px;color:#6f6d7d;font-family:ui-monospace,Menlo,monospace;">{{ phaseLabel }}</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  PROMPT = '"A portrait of an Indian woman wearing a vibrant silk saree in deep red and gold, with intricate zari embroidery along the border. She has dark hair styled in a traditional braid adorned with jasmine flowers, gold jhumka earrings, and a delicate bindi. Soft, warm studio lighting highlights the rich fabric and jewelry."';
+  LOOP = 14200;
+  GEN_START = 3500;
+  GEN_END = 9200;
+
+  componentDidMount(){
+    this.clock = 0;
+    this.playing = true;
+    this._last = performance.now();
+    this._tick();
+  }
+  componentWillUnmount(){ this.playing = false; cancelAnimationFrame(this._raf); }
+
+  _tick = () => {
+    if(!this.playing) return;
+    const now = performance.now();
+    this.clock += now - this._last;
+    this._last = now;
+    if(this.clock >= this.LOOP) this.clock = 0;
+    this.forceUpdate();
+    this._raf = requestAnimationFrame(this._tick);
+  };
+
+  replay(){ this.clock = 0; this._last = performance.now(); if(!this.playing){ this.playing = true; this._tick(); } else this.forceUpdate(); }
+  togglePlay(){ this.playing = !this.playing; if(this.playing){ this._last = performance.now(); this._tick(); } else { cancelAnimationFrame(this._raf); this.forceUpdate(); } }
+
+  clamp(x){ return Math.max(0, Math.min(1, x)); }
+
+  renderVals(){
+    const T = this.clock || 0;
+    const gs = this.GEN_START, ge = this.GEN_END;
+
+    // typing
+    let typed = '';
+    if(T > 600){ const p = this.clamp((T - 600) / 2400); typed = this.PROMPT.slice(0, Math.floor(this.PROMPT.length * p)); }
+    if(T >= 3000) typed = this.PROMPT;
+    const typing = T > 600 && T < gs;
+    const cursorOp = (typing && Math.floor(T / 480) % 2 === 0) ? '1' : '0';
+
+    // button press
+    const pressed = T > 3120 && T < 3520;
+
+    const generating = T >= gs && T < ge;
+    const done = T >= ge;
+    const isIdle = !generating && !done;
+
+    // console
+    const seq = ['> Status: IN_QUEUE'];
+    for(let i=0;i<8;i++) seq.push('> Status: IN_PROGRESS');
+    let lines;
+    if(isIdle){
+      lines = [{text:'> Ready. Configure and hit Generate.', color:'#57556a'}];
+    } else {
+      const n = Math.min(seq.length, Math.floor((T - gs) / 560) + 1);
+      const shown = seq.slice(0, Math.max(1, n)).map(t => ({text:t, color:'#8a8896'}));
+      if(done) shown.push({text:'> Status: COMPLETED', color:'#4ade80'});
+      lines = shown;
+    }
+
+    // progress + timer
+    const gp = this.clamp((T - gs) / (ge - gs));
+    let elapsed = 0;
+    if(generating) elapsed = gp * 62.81;
+    if(done) elapsed = 62.81;
+    const step = Math.min(28, Math.floor(gp * 28) + (generating ? 1 : 0));
+
+    // reveal
+    const revealStart = ge + 150;
+    const reveal = this.clamp((T - revealStart) / 1250);
+
+    // status
+    let statusText = '\u00A0', statusColor = '#8a8896';
+    if(generating){ statusText = 'Generating\u2026 ' + elapsed.toFixed(2) + 's'; statusColor = '#a78bfa'; }
+    if(done){ statusText = 'Completed in 62.81s'; statusColor = '#4ade80'; }
+
+    return {
+      typed,
+      cursorOp,
+      promptBorder: typing ? 'rgba(139,92,246,.6)' : 'rgba(255,255,255,.07)',
+      btnTransform: pressed ? 'scale(0.97)' : 'scale(1)',
+      btnShadow: pressed ? '0 0 0 4px rgba(139,92,246,.35),0 10px 30px -8px rgba(124,92,255,.8)' : '0 10px 26px -10px rgba(124,92,255,.6)',
+      lines,
+      statusText, statusColor,
+      isIdle, isGenerating: generating, isDone: done,
+      stepText: 'Diffusing \u2014 step ' + step + ' / 28',
+      progressPct: Math.round(gp * 100) + '%',
+      imgFilter: 'blur(' + ((1 - reveal) * 16).toFixed(1) + 'px) saturate(' + (0.4 + reveal * 0.6).toFixed(2) + ')',
+      imgOpacity: reveal.toFixed(3),
+      imgTransform: 'scale(' + (1.05 - reveal * 0.05).toFixed(3) + ')',
+      noiseOpacity: (generating ? 0.5 : (1 - reveal) * 0.5 * (done ? 1 : 0)).toFixed(3),
+      loopPct: Math.round((T / this.LOOP) * 100) + '%',
+      playLabel: this.playing ? 'Pause' : 'Play',
+      phaseLabel: isIdle ? 'idle' : (generating ? 'generating' : 'complete'),
+      replay: () => this.replay(),
+      togglePlay: () => this.togglePlay()
+    };
+  }
+}
+</script>
+</body>
+</html>

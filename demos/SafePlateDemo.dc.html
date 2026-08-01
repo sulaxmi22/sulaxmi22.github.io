@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;background:#111;-webkit-font-smoothing:antialiased;}
+  @keyframes sp-pulse{0%,100%{opacity:.5;}50%{opacity:1;}}
+  @keyframes sp-flag{0%{box-shadow:0 0 0 0 rgba(213,50,31,.5);}70%{box-shadow:0 0 0 8px rgba(213,50,31,0);}100%{box-shadow:0 0 0 0 rgba(213,50,31,0);}}
+  @keyframes sp-spin{to{transform:rotate(360deg);}}
+  @keyframes sp-in{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+  @keyframes sp-slide{from{transform:translateX(100%);}to{transform:translateX(0);}}
+  .sp-scroll::-webkit-scrollbar{width:7px;}
+  .sp-scroll::-webkit-scrollbar-thumb{background:rgba(0,0,0,.15);border-radius:6px;}
+</style>
+</helmet>
+<div style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;width:100%;display:flex;flex-direction:column;align-items:center;padding:20px 12px 28px;background:#15140f;color:#111;">
+
+  <div style="position:relative;width:min(1400px,100%);border:1px solid rgba(0,0,0,.5);border-radius:14px;overflow:hidden;box-shadow:0 40px 120px -34px rgba(0,0,0,.7);background:#f5f3ee;">
+
+    <!-- title bar -->
+    <div style="display:flex;align-items:center;gap:8px;padding:9px 14px;background:#1a1916;">
+      <span style="width:11px;height:11px;border-radius:50%;background:#ff5f57;"></span>
+      <span style="width:11px;height:11px;border-radius:50%;background:#febc2e;"></span>
+      <span style="width:11px;height:11px;border-radius:50%;background:#28c840;"></span>
+      <div style="flex:1;text-align:center;font-size:12px;color:#8a857b;font-family:'JetBrains Mono',monospace;">safeplate · recall response console</div>
+    </div>
+
+    <!-- HEADER -->
+    <div style="display:flex;align-items:stretch;gap:0;background:#faf8f3;border-bottom:1px solid #e6e1d6;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:12px;padding:16px 22px;border-right:1px solid #e6e1d6;min-width:250px;">
+        <div style="width:34px;height:34px;border-radius:8px;background:{{ logoBg }};display:flex;align-items:center;justify-content:center;transition:background .4s;">
+          <div style="width:15px;height:15px;border:2.5px solid #fff;border-radius:3px;"></div>
+        </div>
+        <div>
+          <div style="font-size:15px;font-weight:700;letter-spacing:-.01em;">SafePlate <span style="color:#9a958a;font-weight:500;">· Recall Response</span></div>
+          <div style="font-size:12px;color:#9a958a;">Bay Area Community Food Bank</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:16px;padding:16px 22px;border-right:1px solid #e6e1d6;font-family:'JetBrains Mono',monospace;">
+        <span style="font-size:19px;font-weight:700;letter-spacing:-.02em;">{{ clock }} <span style="font-size:12px;color:#9a958a;">PT</span></span>
+        <span style="font-size:12px;color:#78736a;font-family:system-ui;">monitoring <b style="color:#2a2723;">4 federal feeds</b> · uptime {{ uptime }}</span>
+      </div>
+      <div style="flex:1 1 300px;min-width:0;display:flex;align-items:center;gap:16px;padding:14px 22px;">
+        <div style="font-size:11px;letter-spacing:.14em;color:#a39e93;text-transform:uppercase;flex:none;">Disruption<br>watch</div>
+        <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;font-size:12px;color:#6b675e;font-family:'JetBrains Mono',monospace;line-height:1.35;">
+          <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><span style="color:#c99a2e;">●</span> NWS: Red Flag Warning · Jul 23 10:49PM → Jul 24 8:00PM PDT</div>
+          <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><span style="color:#3a7ac9;">●</span> USGS: 0 events M2.5+ (24h) · nearest M3.1 488 km</div>
+        </div>
+      </div>
+      <sc-if value="{{ recallActive }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:center;gap:16px;padding:12px 22px;border-left:1px solid #e6e1d6;background:{{ timerBg }};">
+          <div style="text-align:right;">
+            <div style="font-size:10.5px;letter-spacing:.14em;color:{{ timerLabelColor }};text-transform:uppercase;font-weight:700;">{{ timerLabel }}</div>
+            <div style="font-size:26px;font-weight:800;color:#d5321f;font-family:'JetBrains Mono',monospace;line-height:1;">{{ respTimer }}</div>
+          </div>
+          <div style="font-size:10px;color:#9a958a;font-family:'JetBrains Mono',monospace;line-height:1.6;border-left:1px solid #e6e1d6;padding-left:14px;">
+            <div>MANUAL BASELINE: 6–24 HRS</div>
+            <div>FEEDING AMERICA SLA: 24:00:00</div>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+
+    <!-- EXECUTED strip -->
+    <sc-if value="{{ isExecuted }}" hint-placeholder-val="{{ false }}">
+      <div style="display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:0;background:#fbeeec;border-bottom:1px solid #f0d5d0;animation:sp-in .4s both;">
+        <div style="padding:14px 22px;border-right:1px solid #f0d5d0;"><div style="font-size:10.5px;letter-spacing:.12em;color:#c0392b;font-weight:700;">RESPONSE EXECUTED</div><div style="font-size:12px;color:#b06b60;font-family:'JetBrains Mono',monospace;">AT {{ respTimer }}</div></div>
+        <div style="padding:14px 22px;border-right:1px solid #f0d5d0;"><span style="font-size:22px;font-weight:800;">840 lbs</span> <span style="font-size:12px;color:#9a958a;">held (precision)</span></div>
+        <div style="padding:14px 22px;border-right:1px solid #f0d5d0;"><span style="font-size:22px;font-weight:800;">37,360 lbs</span> <span style="font-size:12px;color:#9a958a;">saved from blanket disposal</span></div>
+        <div style="padding:14px 22px;"><span style="font-size:22px;font-weight:800;">14 agencies</span> <span style="font-size:12px;color:#9a958a;">notified · ≈31,133 meals kept</span></div>
+      </div>
+    </sc-if>
+
+    <!-- MAIN GRID -->
+    <div style="display:grid;grid-template-columns:340px 1fr 306px;gap:0;">
+
+      <!-- LEFT: recall feed -->
+      <div style="border-right:1px solid #e6e1d6;padding:18px;max-height:760px;overflow:hidden;display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;"><span style="font-size:12px;letter-spacing:.12em;font-weight:700;color:#4a463d;">LIVE FEDERAL RECALL FEED</span><span style="font-size:11px;color:#9a958a;font-family:'JetBrains Mono',monospace;">{{ feedActive }} active</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
+          <div style="border:1px solid #e6e1d6;border-radius:9px;padding:11px 12px;background:#fff;">
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">openFDA <span style="color:#2a9d5c;font-size:10px;">● LIVE</span></div>
+            <div style="font-size:10px;color:#9a958a;font-family:'JetBrains Mono',monospace;margin-top:6px;">last sync {{ clock }}<br>next sync <span style="color:#3a7ac9;">0:47</span></div>
+          </div>
+          <div style="border:1px solid #e6e1d6;border-radius:9px;padding:11px 12px;background:#fff;">
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">USDA FSIS <span style="color:#c99a2e;font-size:10px;">● CACHED</span></div>
+            <div style="font-size:10px;color:#9a958a;font-family:'JetBrains Mono',monospace;margin-top:6px;">last sync 00:37<br>next sync <span style="color:#3a7ac9;">0:19</span></div>
+          </div>
+        </div>
+        <div style="font-size:10px;letter-spacing:.08em;color:#a39e93;margin-bottom:10px;">COMBINED OPENFDA + FSIS · NEWEST FIRST</div>
+        <div class="sp-scroll" style="overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:0;">
+          <sc-for list="{{ feed }}" as="f" hint-placeholder-count="6">
+            <div style="padding:12px 0;border-bottom:1px solid #ece7dc;background:{{ f.bg }};margin:0 -6px;padding-left:6px;padding-right:6px;border-radius:{{ f.radius }};animation:{{ f.anim }};">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
+                <span style="display:flex;gap:6px;"><span style="font-size:10px;font-weight:700;color:#c0392b;border:1px solid #e6b3ab;border-radius:4px;padding:1px 6px;">{{ f.cls }}</span><span style="font-size:10px;color:#9a958a;border:1px solid #e6e1d6;border-radius:4px;padding:1px 6px;">{{ f.src }}</span></span>
+                <span style="font-size:11px;color:#a39e93;font-family:'JetBrains Mono',monospace;">{{ f.date }}</span>
+              </div>
+              <div style="font-size:13px;line-height:1.4;font-weight:{{ f.weight }};color:{{ f.titleColor }};">{{ f.title }}</div>
+              <div style="font-size:11.5px;color:#9a958a;margin-top:3px;">{{ f.mfr }}</div>
+              <div style="font-size:11.5px;color:{{ f.descColor }};margin-top:3px;line-height:1.4;">{{ f.desc }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- CENTER -->
+      <div style="border-right:1px solid #e6e1d6;display:flex;flex-direction:column;">
+        <div style="padding:18px 20px;border-bottom:1px solid #e6e1d6;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <span style="font-size:12px;letter-spacing:.12em;font-weight:700;color:#4a463d;">WAREHOUSE — ZONES A–F</span>
+            <span style="font-size:11px;font-family:'JetBrains Mono',monospace;color:#9a958a;">{{ warehouseTag }} · 48 pallets</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <sc-for list="{{ zones }}" as="z" hint-placeholder-count="6">
+              <div style="border:1px solid #e6e1d6;border-radius:11px;background:#fbfaf6;padding:13px;">
+                <div style="display:flex;justify-content:space-between;margin-bottom:11px;"><span style="font-size:11.5px;font-weight:700;letter-spacing:.06em;color:#6b675e;">{{ z.name }}</span><span style="font-size:11px;color:#b3ada1;font-family:'JetBrains Mono',monospace;">{{ z.count }}</span></div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                  <sc-for list="{{ z.pallets }}" as="p" hint-placeholder-count="4">
+                    <div style="width:64px;border:1px solid {{ p.border }};background:{{ p.bg }};border-radius:7px;padding:6px 7px;opacity:{{ p.opacity }};transition:all .35s;">
+                      <div style="font-size:11px;font-weight:700;font-family:'JetBrains Mono',monospace;color:{{ p.color }};">{{ p.id }}</div>
+                      <div style="font-size:9.5px;color:{{ p.locColor }};font-family:'JetBrains Mono',monospace;">{{ p.loc }}</div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <!-- agent reasoning trace -->
+        <div style="padding:18px 20px;flex:1;min-height:220px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;"><span style="font-size:12px;letter-spacing:.12em;font-weight:700;color:#4a463d;">AGENT REASONING TRACE</span><span style="font-size:11px;font-family:'JetBrains Mono',monospace;color:{{ traceTagColor }};">{{ traceTag }}</span></div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;">
+            <sc-if value="{{ isIdleTrace }}" hint-placeholder-val="{{ true }}">
+              <div style="color:#6b675e;">agent standing by.<br><br>matching engine fingerprints every live federal recall against 48 pallets on each poll. today's inventory result: <b style="color:#2a9d5c;">0 matches</b> — the honest everyday answer.</div>
+            </sc-if>
+            <sc-if value="{{ isTracing }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;align-items:center;gap:12px;color:#4a463d;"><span style="width:16px;height:16px;border:2.5px solid rgba(192,57,43,.25);border-top-color:#c0392b;border-radius:50%;display:inline-block;animation:sp-spin .7s linear infinite;"></span>Tracing… fingerprinting {{ traceRecords }} records against 48 pallets</div>
+              <div style="height:5px;border-radius:4px;background:#ece7dc;overflow:hidden;margin-top:16px;max-width:420px;"><div style="height:100%;background:#c0392b;width:{{ traceProgress }};transition:width .2s;"></div></div>
+            </sc-if>
+            <sc-if value="{{ isTraced }}" hint-placeholder-val="{{ false }}">
+              <div style="animation:sp-in .4s both;">
+                <div style="color:#2a9d5c;font-weight:700;">✓ Trace complete in 4.7s · 2,901 records · 5 holds proposed</div>
+                <div style="margin-top:12px;color:#c0392b;"><b>2 CONFIRMED</b> <span style="color:#6b675e;">— readable lot codes inside SP-24118–SP-24131</span></div>
+                <div style="margin-top:8px;color:#c99a2e;"><b>3 PROBABLE</b> <span style="color:#6b675e;">— Sunrise product, received in window, lot missing/unreadable</span></div>
+                <div style="margin-top:12px;color:#6b675e;">43 pallets CLEAR — a barcode scan would have blanket-trashed the category; the engine spared what it could.</div>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div style="padding:18px;max-height:760px;overflow-y:auto;" class="sp-scroll">
+        <sc-if value="{{ isIdleTrace }}" hint-placeholder-val="{{ true }}">
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:14px;"><span style="font-size:12px;letter-spacing:.1em;font-weight:700;color:#4a463d;">TODAY'S OPS · EXPIRE-BEFORE-MOVE</span></div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <sc-for list="{{ ops }}" as="o" hint-placeholder-count="6">
+                <div style="border-bottom:1px solid #ece7dc;padding-bottom:11px;">
+                  <div style="display:flex;justify-content:space-between;gap:8px;"><span style="font-size:12.5px;"><b style="font-family:'JetBrains Mono',monospace;color:#78736a;">{{ o.id }}</b> {{ o.name }}</span><span style="font-size:11px;color:#c99a2e;font-family:'JetBrains Mono',monospace;white-space:nowrap;">{{ o.exp }}</span></div>
+                  <div style="font-size:12px;color:#3a7ac9;margin-top:4px;">↳ {{ o.action }}</div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="font-size:12px;letter-spacing:.1em;font-weight:700;color:#4a463d;margin:22px 0 12px;">FLEET <span style="color:#9a958a;font-weight:400;">· 6 trucks</span></div>
+            <div style="display:flex;flex-direction:column;gap:9px;font-family:'JetBrains Mono',monospace;font-size:11.5px;">
+              <sc-for list="{{ fleet }}" as="t" hint-placeholder-count="6">
+                <div style="display:flex;justify-content:space-between;"><span>{{ t.id }} <span style="color:{{ t.color }};">{{ t.status }}</span> <span style="color:#78736a;">{{ t.route }}</span></span></div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ showExposure }}" hint-placeholder-val="{{ false }}">
+          <div style="animation:sp-in .4s both;">
+            <div style="font-size:12px;letter-spacing:.1em;font-weight:700;color:#4a463d;margin-bottom:16px;">EXPOSURE SUMMARY</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+              <div style="border:1px solid #e6e1d6;border-radius:10px;padding:14px;background:#fff;"><div style="font-size:10px;letter-spacing:.08em;color:#9a958a;">PALLETS HELD</div><div style="font-size:26px;font-weight:800;color:#c0392b;">5</div></div>
+              <div style="border:1px solid #e6e1d6;border-radius:10px;padding:14px;background:#fff;"><div style="font-size:10px;letter-spacing:.08em;color:#9a958a;">LBS HELD (PRECISION)</div><div style="font-size:26px;font-weight:800;color:#c0392b;">840</div></div>
+              <div style="border:1px solid #e6e1d6;border-radius:10px;padding:14px;background:#fff;"><div style="font-size:10px;letter-spacing:.08em;color:#9a958a;">REPACK KITS EXPOSED</div><div style="font-size:26px;font-weight:800;">312</div></div>
+              <div style="border:1px solid #e6e1d6;border-radius:10px;padding:14px;background:#fff;"><div style="font-size:10px;letter-spacing:.08em;color:#9a958a;">AGENCIES TO NOTIFY</div><div style="font-size:26px;font-weight:800;color:#c99a2e;">14</div></div>
+              <div style="border:1px solid #e6e1d6;border-radius:10px;padding:14px;background:#fff;"><div style="font-size:10px;letter-spacing:.08em;color:#9a958a;">TRUCKS TO DIVERT</div><div style="font-size:26px;font-weight:800;">2</div></div>
+              <div style="border:1px solid #e6e1d6;border-radius:10px;padding:14px;background:#fff;"><div style="font-size:10px;letter-spacing:.08em;color:#9a958a;">EST. HOUSEHOLDS</div><div style="font-size:26px;font-weight:800;">431</div></div>
+            </div>
+            <div style="border:1px solid #bfe3cb;border-radius:12px;background:#eef7f0;padding:16px;margin-bottom:16px;">
+              <div style="font-size:11px;letter-spacing:.06em;color:#3a7a52;font-weight:700;margin-bottom:10px;">PRECISION VS. BLANKET DISPOSAL</div>
+              <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+                <div><div style="font-size:11px;color:#9a958a;">Blanket would trash</div><div style="font-size:18px;font-weight:700;color:#b3ada1;text-decoration:line-through;">38,200 lbs</div></div>
+                <div style="text-align:right;"><div style="font-size:11px;color:#3a7a52;">Meals kept in community</div><div style="font-size:26px;font-weight:800;color:#2a9d5c;">31,133</div></div>
+              </div>
+            </div>
+            <sc-if value="{{ isExecuted }}" hint-placeholder-val="{{ false }}">
+              <div style="border:1px solid #e6e1d6;border-radius:12px;background:#f0efe9;padding:16px;text-align:center;color:#6b675e;font-weight:700;font-size:14px;">✓ RESPONSE EXECUTED · {{ respTimer }}</div>
+            </sc-if>
+            <sc-if value="{{ canExecute }}" hint-placeholder-val="{{ false }}">
+              <div onClick="{{ execute }}" style="border-radius:12px;background:linear-gradient(180deg,#e04434,#c0392b);color:#fff;padding:16px;text-align:center;cursor:pointer;box-shadow:0 12px 30px -12px rgba(192,57,43,.7);">
+                <div style="font-size:15px;font-weight:800;letter-spacing:.02em;">● EXECUTE RESPONSE</div>
+                <div style="font-size:13px;font-weight:600;margin-top:4px;">Open Response Pack →</div>
+              </div>
+              <div style="text-align:center;font-size:11px;color:#9a958a;margin-top:10px;">Agent drafts · human approves before send</div>
+            </sc-if>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+
+    <!-- SYSTEM LOG -->
+    <div style="background:#14130f;color:#c7c2b3;padding:10px 18px;font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.7;border-top:1px solid #000;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="letter-spacing:.1em;color:#6b675e;">● SYSTEM LOG · AGENT RUNTIME</span><span style="color:#4a463d;">live stream</span></div>
+      <sc-for list="{{ log }}" as="l" hint-placeholder-count="4">
+        <div><span style="color:#6b675e;">{{ l.t }}</span> <span style="color:{{ l.color }};">{{ l.text }}</span></div>
+      </sc-for>
+      <div style="text-align:right;color:#4a463d;margin-top:4px;">R recall · E execute · N network · 0 reset</div>
+    </div>
+
+    <!-- RESPONSE PACK SIDEBAR -->
+    <sc-if value="{{ packVisible }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;inset:0;background:rgba(20,19,15,.35);z-index:40;" onClick="{{ closePack }}"></div>
+      <div style="position:absolute;top:0;right:0;bottom:0;width:min(560px,88%);background:#fff;z-index:41;box-shadow:-20px 0 60px -20px rgba(0,0,0,.5);animation:sp-slide .32s cubic-bezier(.2,.7,.3,1) both;display:flex;flex-direction:column;">
+        <div style="padding:20px 24px 0;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;"><div><div style="font-size:18px;font-weight:800;">Response Pack</div><div style="font-size:12.5px;color:#9a958a;margin-top:2px;">Sunrise Provisions Est. 20411 · Class I Listeria · generated by agent</div></div><span onClick="{{ closePack }}" style="cursor:pointer;font-size:22px;color:#9a958a;line-height:1;">×</span></div>
+          <div style="display:flex;gap:8px;margin-top:18px;flex-wrap:wrap;">
+            <sc-for list="{{ tabs }}" as="tb" hint-placeholder-count="5">
+              <span onClick="{{ tb.onClick }}" style="cursor:pointer;font-size:13px;font-weight:600;padding:8px 14px;border-radius:9px;background:{{ tb.bg }};color:{{ tb.color }};">{{ tb.label }}</span>
+            </sc-for>
+          </div>
+        </div>
+        <div class="sp-scroll" style="flex:1;overflow-y:auto;padding:22px 24px;border-top:1px solid #eee;margin-top:16px;">
+
+          <sc-if value="{{ tabHold }}" hint-placeholder-val="{{ true }}">
+            <div>
+              <div style="font-size:16px;font-weight:700;margin-bottom:4px;">Warehouse Hold List — bin walk sequence</div>
+              <div style="font-size:13px;color:#9a958a;margin-bottom:18px;">Shortest-walk pull sheet. Take these to dock QUARANTINE-1.</div>
+              <div style="display:grid;grid-template-columns:24px 52px 84px 1fr 44px 130px;gap:8px;font-size:11px;color:#9a958a;letter-spacing:.06em;padding-bottom:8px;border-bottom:1px solid #eee;"><span>#</span><span>Bin</span><span>Pallet</span><span>Product</span><span>Lbs</span><span>Action</span></div>
+              <div style="display:grid;grid-template-columns:24px 52px 84px 1fr 44px 130px;gap:8px;font-size:12.5px;padding:12px 0;border-bottom:1px solid #f2f2f2;font-family:'JetBrains Mono',monospace;align-items:center;"><span>1</span><span style="color:#3a7ac9;">C-11</span><span>PLT-0176</span><span style="font-family:system-ui;">Sunrise RTE chicken alfredo bowls</span><span>172</span><span style="color:#c0392b;">PULL → QUARANTINE-1</span></div>
+              <div style="display:grid;grid-template-columns:24px 52px 84px 1fr 44px 130px;gap:8px;font-size:12.5px;padding:12px 0;border-bottom:1px solid #f2f2f2;font-family:'JetBrains Mono',monospace;align-items:center;"><span>2</span><span style="color:#3a7ac9;">C-16</span><span>PLT-0132</span><span style="font-family:system-ui;">Sunrise RTE corn dog products</span><span>165</span><span style="color:#c0392b;">PULL → QUARANTINE-1</span></div>
+              <div style="border:1px solid #f0dca8;background:#fdf6e3;border-radius:12px;padding:16px;margin-top:18px;">
+                <div style="font-size:13px;font-weight:700;color:#8a6a1e;margin-bottom:8px;">Repack-recovered (lot identity destroyed)</div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#4a463d;margin-bottom:8px;">PLT-0119 → RECOVER via agency notifications (312 Senior Nutrition Kits)</div>
+                <div style="font-size:12.5px;color:#7c766a;line-height:1.5;">This product is now kits at agencies — recovered via the notifications tab, not a warehouse pull. Exactly what a barcode scan cannot trace.</div>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ tabTruck }}" hint-placeholder-val="{{ false }}">
+            <div>
+              <div style="font-size:16px;font-weight:700;margin-bottom:4px;">Truck Diversions — in transit now</div>
+              <div style="font-size:13px;color:#9a958a;margin-bottom:18px;">These trucks are carrying affected product on the road right now.</div>
+              <div style="border:1px solid #f0d5d0;background:#fdf3f2;border-radius:12px;padding:16px;margin-bottom:12px;"><div style="font-size:13px;font-weight:700;color:#c0392b;margin-bottom:6px;">TRK-03 <span style="color:#9a958a;font-weight:400;">· M. Alvarez · East Oakland loop</span></div><div style="font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#4a463d;">SKIP stop 4 (Fruitvale Senior Center). Return PLT-0187 to dock QUARANTINE-1.</div></div>
+              <div style="border:1px solid #f0d5d0;background:#fdf3f2;border-radius:12px;padding:16px;"><div style="font-size:13px;font-weight:700;color:#c0392b;margin-bottom:6px;">TRK-05 <span style="color:#9a958a;font-weight:400;">· D. Nguyen · San Antonio corridor</span></div><div style="font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#4a463d;">SKIP stop 2 (Mekong Community Kitchen). Return PLT-0203 to dock QUARANTINE-1.</div></div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ tabAgency }}" hint-placeholder-val="{{ false }}">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><span style="font-size:16px;font-weight:700;">Agency Notifications (14)</span><span style="font-size:11px;background:#fdf6e3;color:#8a6a1e;border:1px solid #f0dca8;border-radius:6px;padding:3px 9px;">DRAFT — human review required</span></div>
+              <div style="font-size:13px;color:#9a958a;margin-bottom:16px;">One per affected agency, in each agency's preferred language.</div>
+              <div style="background:#2f6fd0;color:#fff;border-radius:11px;padding:14px;text-align:center;font-size:14px;font-weight:700;margin-bottom:16px;">Approve &amp; Send All (14)</div>
+              <sc-for list="{{ agencyMsgs }}" as="a" hint-placeholder-count="4">
+                <div style="border:1px solid #eee;border-radius:12px;padding:16px;margin-bottom:12px;">
+                  <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="font-size:13px;"><b style="font-family:'JetBrains Mono',monospace;color:#9a958a;">{{ a.id }}</b> <b>{{ a.name }}</b></span><span style="font-size:11px;background:#f3f0e8;border-radius:6px;padding:2px 9px;color:#6b675e;">{{ a.lang }}</span></div>
+                  <div style="font-size:12.5px;line-height:1.55;color:#4a463d;white-space:pre-line;">{{ a.body }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ tabNet }}" hint-placeholder-val="{{ false }}">
+            <div>
+              <div style="font-size:16px;font-weight:700;margin-bottom:4px;">Network Broadcast</div>
+              <div style="font-size:13px;color:#9a958a;margin-bottom:16px;line-height:1.5;">Same establishment's lots shipped to <b style="color:#c0392b;">23 sister food banks</b>. Broadcast the confirmed-match fingerprint so they can run the same trace?</div>
+              <div style="border:1px solid #eee;background:#faf9f5;border-radius:12px;padding:18px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.9;margin-bottom:14px;">
+                <div><span style="color:#9a958a;">establishment:</span> EST. 20411</div>
+                <div><span style="color:#9a958a;">lot range:</span> SP-24118 through SP-24131</div>
+                <div><span style="color:#9a958a;">production window:</span> Jun 12 — Jul 2, 2026</div>
+                <div><span style="color:#9a958a;">classification:</span> <span style="color:#c0392b;">Class I · Listeria monocytogenes</span></div>
+              </div>
+              <div style="font-size:12.5px;color:#9a958a;margin-bottom:14px;">No PII. Shares only establishment + lot range + date window so peer banks can run the same trace.</div>
+              <sc-if value="{{ broadcastSent }}" hint-placeholder-val="{{ false }}">
+                <div style="background:#eef7f0;border:1px solid #bfe3cb;border-radius:11px;padding:15px;text-align:center;font-size:14px;font-weight:700;color:#2a9d5c;">✓ Broadcast sent to 23 sister food banks</div>
+              </sc-if>
+              <sc-if value="{{ notBroadcast }}" hint-placeholder-val="{{ true }}">
+                <div onClick="{{ broadcast }}" style="background:linear-gradient(180deg,#e04434,#c0392b);border-radius:11px;padding:15px;text-align:center;font-size:14px;font-weight:700;color:#fff;cursor:pointer;">SEND to 23 sister food banks</div>
+              </sc-if>
+              <div style="text-align:center;font-size:12.5px;color:#9a958a;font-style:italic;margin-top:14px;">"One bank's trace protects the whole network."</div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ tabCompliance }}" hint-placeholder-val="{{ false }}">
+            <div>
+              <div style="font-size:16px;font-weight:700;margin-bottom:4px;">Compliance Log</div>
+              <div style="font-size:13px;color:#9a958a;margin-bottom:18px;">Auto-timestamped record · Feeding America 24-hour SLA · exportable.</div>
+              <div style="display:flex;flex-direction:column;gap:0;">
+                <sc-for list="{{ compliance }}" as="c" hint-placeholder-count="6">
+                  <div style="display:flex;gap:14px;padding-bottom:20px;position:relative;">
+                    <span style="width:9px;height:9px;border-radius:50%;background:#2a9d5c;flex:none;margin-top:5px;"></span>
+                    <div><div style="font-size:11.5px;color:#9a958a;font-family:'JetBrains Mono',monospace;">{{ c.time }}</div><div style="font-size:14px;font-weight:700;margin-top:2px;">{{ c.title }}</div><div style="font-size:12.5px;color:#7c766a;margin-top:2px;">{{ c.sub }}</div></div>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#9a958a;border-top:1px solid #eee;padding-top:14px;">record hash: SP20411-840-14-24118</div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+
+  <!-- controls -->
+  <div style="display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap;justify-content:center;">
+    <button onClick="{{ replay }}" style="display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:10px 18px;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>Replay</button>
+    <button onClick="{{ doRecall }}" style="border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:10px 16px;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;">R · Recall</button>
+    <button onClick="{{ execute }}" style="border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:10px 16px;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;">E · Execute</button>
+    <button onClick="{{ reset }}" style="border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:10px 16px;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;">0 · Reset</button>
+    <span style="font-size:12.5px;color:#8a857b;font-family:'JetBrains Mono',monospace;">{{ phaseLabel }}</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  componentDidMount(){
+    this.phase='idle'; this.tab=0; this.packVisible=false; this.broadcastSent=false;
+    this.recallStart=null; this.execElapsed=null; this.baseSec=37*60+18; this._t0=performance.now();
+    this._timers=[];
+    this._onKey=(e)=>{ const k=e.key.toLowerCase();
+      if(k==='r'){ this.manual(); this.doRecall(); }
+      else if(k==='e'){ this.manual(); this.execute(); }
+      else if(k==='n'){ this.manual(); if(!this.packVisible) this.execute(); this.setTab(3); }
+      else if(k==='0'){ this.manual(); this.reset(); }
+      else if(k==='escape'){ this.closePack(); }
+    };
+    document.addEventListener('keydown', this._onKey);
+    this._clock=setInterval(()=>this.forceUpdate(), 220);
+    this.startAuto();
+  }
+  componentWillUnmount(){ document.removeEventListener('keydown', this._onKey); clearInterval(this._clock); this.clearTimers(); }
+
+  clearTimers(){ (this._timers||[]).forEach(clearTimeout); this._timers=[]; }
+  push(fn,d){ this._timers.push(setTimeout(fn,d)); }
+  manual(){ this._auto=false; this.clearTimers(); }
+
+  startAuto(){
+    this._auto=true; this.clearTimers(); this.reset();
+    this.push(()=>this.doRecall(), 2800);
+    this.push(()=>this.execute(), 9200);
+    this.push(()=>this.setTab(1), 11400);
+    this.push(()=>this.setTab(2), 13600);
+    this.push(()=>this.setTab(3), 16200);
+    this.push(()=>this.broadcast(), 17600);
+    this.push(()=>this.setTab(4), 18900);
+    this.push(()=>this.doExecuted(), 21200);
+    this.push(()=>this.startAuto(), 26000);
+  }
+  replay(){ this.startAuto(); }
+
+  reset(){ this.phase='idle'; this.recallStart=null; this.execElapsed=null; this.packVisible=false; this.broadcastSent=false; this.tab=0; this.forceUpdate(); }
+  doRecall(){ if(this.phase==='idle'){ this.recallStart=performance.now(); } this.phase='tracing'; this.forceUpdate(); this.push(()=>{ if(this.phase==='tracing'){ this.phase='traced'; this.forceUpdate(); } }, 2700); }
+  execute(){ if(this.phase==='idle') this.doRecall(); if(this.phase==='tracing') this.phase='traced'; this.phase = (this.phase==='executed')?'executed':'executing'; this.packVisible=true; this.forceUpdate(); }
+  doExecuted(){ this.packVisible=false; this.phase='executed'; this.execElapsed=227; this.forceUpdate(); }
+  setTab(i){ this.tab=i; if(!this.packVisible) this.packVisible=true; this.forceUpdate(); }
+  broadcast(){ this.broadcastSent=true; this.tab=3; this.packVisible=true; this.forceUpdate(); }
+  closePack(){ this.packVisible=false; if(this.phase==='executing') this.phase='traced'; this.forceUpdate(); }
+
+  fmt(sec){ sec=Math.max(0,Math.floor(sec)); const m=Math.floor(sec/60), s=sec%60; return m+':'+String(s).padStart(2,'0'); }
+
+  renderVals(){
+    const ph=this.phase||'idle';
+    const recallActive = ph!=='idle';
+    const isTracing = ph==='tracing';
+    const isTraced = ph==='traced'||ph==='executing'||ph==='executed';
+    const isExecuted = ph==='executed';
+    const showExposure = isTraced;
+    const canExecute = (ph==='traced'||ph==='executing') && !isExecuted;
+
+    // clocks
+    const elapsedReal = (performance.now()-this._t0)/1000;
+    const baseClock = 37*60+18 + elapsedReal;
+    const clock = '00:'+String(Math.floor((baseClock/60)%60)).padStart(2,'0')+':'+String(Math.floor(baseClock%60)).padStart(2,'0');
+    const uptime = '00:0'+Math.min(9,Math.floor(elapsedReal/60))+':'+String(Math.floor(elapsedReal%60)).padStart(2,'0');
+    let respSec = 0;
+    if(this.recallStart!=null) respSec = Math.min(227,(performance.now()-this.recallStart)/1000*12);
+    if(isExecuted && this.execElapsed!=null) respSec = this.execElapsed;
+    const respTimer = 'T+'+this.fmt(respSec);
+
+    // trace progress
+    let tp=0; if(this.recallStart!=null) tp=Math.min(1,(performance.now()-this.recallStart)/2700);
+    const traceProgress = Math.round(tp*100)+'%';
+    const traceRecords = (Math.round(tp*2901)).toLocaleString();
+
+    // FEED
+    const base=[
+      {cls:'Class I',src:'FDA',date:'Jun 25',title:'Fresh to You Burger Chicken Fillet, SKU 10150, Net wt. 5oz. Product is refrigerated…',mfr:'Fresh & Ready Foods LLC',desc:'Raw breaded chicken patties inadvertently used in the ready-to-eat Burger…'},
+      {cls:'Class I',src:'FDA',date:'Jun 25',title:'Fresh to You Burger Chicken Fillet Deluxe with Bacon, SKU 10303, Net wt. 5.9oz…',mfr:'Fresh & Ready Foods LLC',desc:'Raw breaded chicken patties inadvertently used in the ready-to-eat Burger…'},
+      {cls:'Class I',src:'FDA',date:'Jun 24',title:'Bakr Brown Butter Chocolate Chunk Ready to Bake Cookie Dough, 8-oz pouch…',mfr:'Bear Stewart Co',desc:'undeclared soy'},
+      {cls:'Class I',src:'FDA',date:'Jun 24',title:'Trafa Pharmaceuticals brand ORGANIC MORINGA LEAF POWDER; 15 KGS; brown paper bags…',mfr:'Trafa Pharmaceutical Inc.',desc:'Potential contamination with Salmonella'},
+      {cls:'Class I',src:'FDA',date:'Jun 24',title:'High Valley Orchard Chocolate Covered Raisins, 15oz per package, 12/15oz bags…',mfr:'Lehi Valley Trading Company, Inc',desc:'Undeclared Peanut.'},
+      {cls:'Class I',src:'FDA',date:'Jun 18',title:"MorningStar Farms Buffalo Chik'n Nuggets, 100% Plant Protein, 10.5oz…",mfr:'MARS SNACKING',desc:'Potential contamination with plastic material'}
+    ].map(f=>({...f, bg:'transparent', radius:'0', anim:'none', weight:'500', titleColor:'#2a2723', descColor:'#9a958a'}));
+    const feed = recallActive ? [{cls:'Class I',src:'USDA',date:'Jul 16',title:'Ready-to-eat chicken alfredo bowls and corn dog products',mfr:'Sunrise Provisions LLC',desc:'Product may be contaminated with Listeria monocytogenes', bg:'#fdf3f2', radius:'8px', anim:'sp-in .4s both', weight:'700', titleColor:'#2a2723', descColor:'#c0392b'}, ...base] : base;
+
+    // ZONES
+    const mk=(id,loc,flag)=>({id,loc,flag});
+    const zdata=[
+      {name:'ZONE A',count:7,pallets:[mk('0300','A-01'),mk('0303','A-21'),mk('0306','A-08'),mk('0309','A-19'),mk('0312','A-13'),mk('0315','A-17'),mk('0318','A-13')]},
+      {name:'ZONE B',count:9,pallets:[mk('0041','B-04'),mk('0158','B-06'),mk('0301','B-09'),mk('0304','B-13'),mk('0307','B-20'),mk('0310','B-20'),mk('0313','B-07'),mk('0316','B-12'),mk('0319','B-15')]},
+      {name:'ZONE C',count:4,pallets:[mk('0132','C-16','confirmed'),mk('0119','C-12','confirmed'),mk('0187','C-14','probable'),mk('0176','C-11','probable')]},
+      {name:'ZONE D',count:1,pallets:[mk('0203','D-09','probable')]},
+      {name:'ZONE E',count:17,pallets:[mk('0302','E-08'),mk('0305','E-04'),mk('0308','E-12'),mk('0311','E-05'),mk('0314','E-15'),mk('0317','E-13'),mk('0400','E-24'),mk('0402','E-18'),mk('0404','E-02','expiry'),mk('0406','E-19'),mk('0408','E-14','expiry'),mk('0410','E-24'),mk('0412','E-12'),mk('0414','E-03'),mk('0416','E-24'),mk('0418','E-11','expiry'),mk('0420','E-19')]},
+      {name:'ZONE F',count:10,pallets:[mk('0401','F-09'),mk('0403','F-07'),mk('0405','F-03'),mk('0407','F-15','expiry'),mk('0409','F-12'),mk('0411','F-15'),mk('0413','F-22'),mk('0415','F-10'),mk('0417','F-17'),mk('0419','F-01','expiry')]}
+    ];
+    const zones=zdata.map(z=>({...z, pallets:z.pallets.map(p=>{
+      let bg='#fff',border='#e6e1d6',color='#2a2723',locColor='#b3ada1',opacity='1';
+      if(recallActive){
+        if(p.flag==='confirmed'){ bg='#d5321f'; border='#b02818'; color='#fff'; locColor='rgba(255,255,255,.7)'; }
+        else if(p.flag==='probable'){ bg='#f7e7b0'; border='#e0b84a'; color='#7a5c12'; locColor='#a98a3a'; }
+        else { opacity='0.28'; }
+      } else if(p.flag==='expiry'){ bg='#fdf6e3'; border='#ecd9a0'; }
+      return {id:p.id, loc:p.loc, bg, border, color, locColor, opacity};
+    })}));
+
+    // OPS + FLEET (idle)
+    const ops=[
+      {id:'0419',name:'Frozen mixed vegetables',exp:'2d exp / 12d move',action:'move to front-of-house'},
+      {id:'0408',name:'Carrots — fresh rescue',exp:'4d exp / 11d move',action:'offer to Casa del Pueblo — Thu pickup'},
+      {id:'0404',name:'Shelf-stable milk',exp:'2d exp / 6d move',action:'route to soup kitchen — 723 meals'},
+      {id:'0407',name:'Apples — fresh rescue',exp:'5d exp / 9d move',action:'move to front-of-house'},
+      {id:'0418',name:'Sliced bread — rescue',exp:'10d exp / 14d move',action:'offer to Hope Community Pantry'},
+      {id:'0416',name:'Dry pinto beans',exp:'23d exp / 10d move',action:'route to soup kitchen — 1335 meals'}
+    ];
+    const fleet=[
+      {id:'TRK-03',status:'EN ROUTE',route:'East Oakland loop',color:'#2a9d5c'},
+      {id:'TRK-05',status:'EN ROUTE',route:'San Antonio corridor',color:'#2a9d5c'},
+      {id:'TRK-01',status:'LOADING',route:'Warehouse dock',color:'#c99a2e'},
+      {id:'TRK-02',status:'RETURNING',route:'North County run',color:'#3a7ac9'},
+      {id:'TRK-04',status:'IDLE',route:'Peninsula partners',color:'#9a958a'},
+      {id:'TRK-06',status:'OUT OF SERVICE',route:'Maintenance',color:'#b3ada1'}
+    ];
+
+    // SYSTEM LOG
+    const logLive = recallActive
+      ? [
+        {t:clock.slice(3),color:'#c99a2e',text:'velocity model refresh → 48 pallets scored, 12 flagged expire-before-move'},
+        {t:clock.slice(3),color:'#2a9d5c',text:'matching engine → 10 live recalls × 48 pallets, 2 confirmed · 3 probable'},
+        {t:'00:41:40',color:'#c7c2b3',text:'openFDA poll → 10 records, 10 new since last sync'},
+        {t:'00:41:38',color:'#7fb3d5',text:'USGS check → 0 events M2.5+ near service area (24h) · nearest M3.1 488 km'}
+      ]
+      : [
+        {t:clock.slice(3),color:'#c99a2e',text:'velocity model refresh → 48 pallets scored, 12 flagged expire-before-move'},
+        {t:clock.slice(3),color:'#c7c2b3',text:'matching engine → 10 live recalls × 48 pallets, 0 matching inventory fingerprint'},
+        {t:'00:38:14',color:'#c7c2b3',text:'openFDA poll → 10 records, 0 new since last sync'},
+        {t:'00:38:14',color:'#c99a2e',text:'velocity model refresh → 48 pallets scored, 12 flagged expire-before-move'}
+      ];
+
+    // TABS
+    const tabDefs=['Hold List','Truck Diversions','Agency Notifications','Network Broadcast','Compliance Log'];
+    const tabs=tabDefs.map((label,i)=>({label, onClick:()=>this.setTab(i), bg:this.tab===i?'#1a1916':'#f3f0e8', color:this.tab===i?'#fff':'#4a463d'}));
+
+    const agencyMsgs=[
+      {id:'AG-014',name:'Fruitvale Senior Center',lang:'Español',body:'RETIRO URGENTE DE ALIMENTOS — ACCIÓN REQUERIDA\nPara: Fruitvale Senior Center\nProducto: 84 kits — Kits de Nutrición para Adultos Mayores · Entregado 11/7/2026\nMotivo: Posible contaminación con Listeria (Sunrise Provisions, Est. 20411, lotes SP-24118–SP-24131).\nACCIÓN: Retire de inmediato este producto, NO lo sirva y sepárelo para su recolección.'},
+      {id:'AG-021',name:"St. Mary's Center",lang:'English',body:'URGENT FOOD SAFETY RECALL — ACTION REQUIRED\nTo: St. Mary\'s Center\nProduct: 60 kits — Senior Nutrition Kits · Delivered Jul 11, 2026\nReason: Possible Listeria monocytogenes (Sunrise Provisions, Est. 20411, lots SP-24118–SP-24131).\nREQUIRED ACTION: Immediately remove this product, do NOT serve it, set aside for pickup.'},
+      {id:'AG-033',name:'Lao Family Community Center',lang:'Tiếng Việt',body:'THU HỒI THỰC PHẨM KHẨN CẤP — CẦN HÀNH ĐỘNG NGAY\nSản phẩm: 48 bộ — Bộ Dinh dưỡng cho Người cao tuổi · Ngày giao 12/7/2026\nLý do: Có thể nhiễm khuẩn Listeria (Sunrise Provisions, mã 20411, lô SP-24118–SP-24131).\nHÀNH ĐỘNG: Ngừng phân phối ngay, KHÔNG sử dụng, để riêng chờ thu hồi.'},
+      {id:'AG-047',name:'Golden Age Senior Meals',lang:'中文',body:'紧急食品召回 — 需要立即处理\n产品：72 包 — 长者营养餐包 · 送达日期 2026/7/12\n原因：可能受到单核细胞增生李斯特菌污染（Sunrise Provisions，工厂编号 20411，批次 SP-24118 至 SP-24131）。\n所需行动：立即停止分发，请勿食用，单独存放等待回收。'}
+    ];
+
+    const compliance=[
+      {time:'Jul 24 00:42:09 PT',title:'Recall received',sub:'FSIS Class I · Sunrise Provisions Est. 20411'},
+      {time:'Jul 24 00:42:14 PT',title:'Trace initiated',sub:'48 pallets · 6 repack runs · 2,847 distribution records'},
+      {time:'Jul 24 00:42:18 PT',title:'Trace complete',sub:'5 holds proposed · 840 lbs'},
+      {time:'Jul 24 00:42:33 PT',title:'Holds placed',sub:'Warehouse pull + 2 truck diversions to QUARANTINE-1'},
+      {time:'Jul 24 00:42:40 PT',title:'Repack recovery flagged',sub:'RUN-2214 · 312 kits · 5 agencies'},
+      {time:'Jul 24 00:45:56 PT',title:'Response executed',sub:'14 agencies notified in 4 languages'}
+    ];
+
+    return {
+      logoBg: recallActive ? '#c0392b' : '#1f7a52',
+      clock, uptime, recallActive,
+      timerBg: isExecuted ? '#fbeeec' : '#fff7f2',
+      timerLabel: isExecuted ? 'RESPONSE EXECUTED' : 'RESPONSE TIMER',
+      timerLabelColor: '#c0392b',
+      respTimer,
+      isExecuted,
+      feedActive: recallActive ? 19 : 18,
+      feed,
+      warehouseTag: recallActive ? '● 2 CONFIRMED  ● 3 PROBABLE' : '● 5 expiry-flagged',
+      zones,
+      traceTag: recallActive ? (isTracing?'running · tracing':'✓ trace complete') : 'idle · awaiting recall',
+      traceTagColor: isTraced ? '#2a9d5c' : '#9a958a',
+      isIdleTrace: ph==='idle', isTracing, isTraced,
+      traceProgress, traceRecords,
+      ops, fleet,
+      showExposure, canExecute,
+      log: logLive,
+      packVisible: this.packVisible,
+      tabs,
+      tabHold:this.tab===0, tabTruck:this.tab===1, tabAgency:this.tab===2, tabNet:this.tab===3, tabCompliance:this.tab===4,
+      agencyMsgs, compliance,
+      broadcastSent:this.broadcastSent, notBroadcast:!this.broadcastSent,
+      phaseLabel: 'phase: '+ph,
+      replay:()=>this.replay(), doRecall:()=>{this.manual();this.doRecall();}, execute:()=>{this.manual();this.execute();}, reset:()=>{this.manual();this.reset();}, broadcast:()=>this.broadcast(), setTab:(i)=>this.setTab(i), closePack:()=>this.closePack()
+    };
+  }
+}
+</script>
+</body>
+</html>

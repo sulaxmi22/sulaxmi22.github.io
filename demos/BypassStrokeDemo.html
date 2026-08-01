@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bypass Stroke</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',system-ui,sans-serif;background:radial-gradient(130% 90% at 80% -10%,rgba(47,227,194,.10),transparent),#060d0f;-webkit-font-smoothing:antialiased;padding:22px 14px 30px;display:flex;justify-content:center}
+  .wrap{width:min(1100px,100%);border:1px solid #183034;border-radius:16px;overflow:hidden;box-shadow:0 40px 120px -40px rgba(47,227,194,.28),0 20px 60px -20px rgba(0,0,0,.6);background:#07110f}
+  .bar{display:flex;align-items:center;gap:8px;padding:11px 15px;background:#0a1517;border-bottom:1px solid #183034}
+  .bar i{width:11px;height:11px;border-radius:50%;display:inline-block}
+  .bar .r{background:#ff5f57}.bar .y{background:#febc2e}.bar .g{background:#28c840}
+  .bar .t{flex:1;text-align:center;font:12.5px 'JetBrains Mono',ui-monospace,monospace;color:#5b7a76}
+  .bar .live{display:flex;align-items:center;gap:6px;font:700 11px 'Inter';letter-spacing:.06em;color:#ff5d6c}
+  .bar .live .d{width:7px;height:7px;border-radius:50%;background:#ff5d6c;animation:pulse 1.2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .shots{display:block;background:#f4f6f8}
+  .shots img{display:block;width:100%;height:auto}
+  .shots img+img{border-top:1px solid #e3e7ea}
+  .cap{padding:14px 20px;background:#0a1517;border-top:1px solid #183034;font-size:12.5px;color:#8fb0ac;line-height:1.5}
+  .cap b{color:#2fe3c2;font-weight:600}
+  .scan{position:relative}
+  .scan::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,rgba(47,227,194,.8),transparent);animation:sweep 3.2s ease-in-out infinite}
+  @keyframes sweep{0%{top:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="t">bypass-stroke · patient digital twin</span><span class="live"><span class="d"></span>LIVE</span></div>
+  <div class="shots scan">
+    <img src="assets/bypass-app-1.png" alt="Bypass Stroke field exam and forked outcomes">
+    <img src="assets/bypass-app-2.png" alt="Bypass Stroke hospital comparison and routing map">
+  </div>
+  <div class="cap">Captured from the live app. A real-time field exam scores <b>face, speech and arms</b> for stroke signs, then forks a patient digital twin across <b>isolated sandboxes</b> to simulate both hospital routes and route the ambulance to the better outcome. Built with kimi-k2p6 on Fireworks, ElevenLabs voices, and real San Francisco stroke centers.</div>
+</div>
+</body></html>
